@@ -19,4 +19,20 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+// Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/home', function () {
+    return view('home');
+})->name('home');
+
+Route::get('/about', function () {
+    return view('aboutUs');
+})->name('about');
+
+Route::get('/contact', function () {
+    return view('contactUs');
+})->name('contact');
+
+//profile route
+Route::get('/profile', function () {
+    return view('profile');
+})->name('profile');

@@ -1,0 +1,47 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+<style>
+    .nav-link {
+        text-decoration: none;
+        color: #333;
+    }
+
+    .nav-link.active {
+        color: #ff0000; 
+        font-weight: bold;
+    }
+</style>
+
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background-color: #f8f9fa;">
+    <div class="header-left">
+        <a href="{{ url('/') }}">
+            <img src="{{ asset('images/logo.png') }}" alt="BookTrip Logo" style="height: 80px;">
+        </a>
+    </div>
+
+    <div class="header-right" style="display: flex; align-items: center;">
+        <nav>
+            <ul style="display: flex; list-style: none; margin: 0; padding: 0;">
+                <li style="margin-right: 15px;">
+                    <a href="{{ url('/home') }}" class="nav-link {{ Request::is('home') ? 'active' : '' }}">
+                        Packages
+                    </a>
+                </li>
+                <li style="margin-right: 15px;">
+                    <a href="{{ url('/about') }}" class="nav-link {{ Request::is('about') ? 'active' : '' }}">
+                        About Us
+                    </a>
+                </li>
+                <li style="margin-right: 30px;">
+                    <a href="{{ url('/contact') }}" class="nav-link {{ Request::is('contact') ? 'active' : '' }}">
+                        Contact Us
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Human Icon -->
+        <a href="{{ url('/profile') }}" style="margin-right: 15px; text-decoration: none; color: #333;">
+            <i class="fa-solid fa-user" style="font-size: 24px;"></i>
+        </a>
+    </div>
+</header>
