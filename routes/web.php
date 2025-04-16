@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\BookingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -36,3 +38,9 @@ Route::get('/contact', function () {
 Route::get('/profile', function () {
     return view('profile');
 })->name('profile');
+
+Route::get('/user', [UserController::class, 'showAllUsers']);
+
+
+Route::get('/booking/{userId}', [BookingController::class, 'showBooking']);
+

@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use App\Models\Packages;
+
+class BookingController extends Controller
+{
+    function showBooking($userId)
+    {
+        $bookings = DB::table('bookings')->where('user_id', $userId)->get();
+        // $packageId = $bookings->get('package_id');
+        // $packages = Packages::where('package_id', $packageId)->get();
+        $packageIds = $bookings->pluck('package_id');
+        $packages = DB::table('packages')->whereIn('package_id', $packageIds)->get()->keyBy('package_id');
+
+        if ($bookings->isEmpty()) {
+            return redirect()->route('home')->with('error', 'No bookings found for this user.');
+        }
+        return view('booking', ['userId' => $userId, 'bookings' => $bookings, 'packages' => $packages]);
+    }
+}
