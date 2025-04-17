@@ -9,6 +9,22 @@ use App\Models\Packages;
 
 class BookingController extends Controller
 {
+    public function showPackageBookings($package_id)
+    {
+        // Find the package
+        $package = Packages::findOrFail($package_id);
+
+        // Get all users who booked this package
+        $users = User::whereHas('bookings', function ($query) use ($package_id) {
+            $query->where('package_id', $package_id);
+        })->get();
+
+        return view('packageBookedUser', [
+            'package' => $package,
+            'users' => $users
+        ]);
+    }
+
     function showBooking($userId)
     {
         $bookings = DB::table('bookings')->where('user_id', $userId)->get();
