@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\Packages;
+use App\Models\Package;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
@@ -11,7 +11,7 @@ class AdminController extends Controller
     public function index()
     {
         
-        $packages = Packages::all();
+        $packages = Package::all();
 
         return view('admin', ['bookedPackages' => $packages]);
     }

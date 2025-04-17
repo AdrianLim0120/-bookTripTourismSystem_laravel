@@ -10,6 +10,6 @@ class Booking extends Model
     use HasFactory;
 
     public function package() {
-        return $this->belongsTo(Packages::class, 'package_id');
+        return $this->belongsTo(Package::class, 'package_id');
     }
 }
