@@ -39,8 +39,6 @@ Route::post('/bookings', [PackageController::class, 'book'])
     ->name('bookings.store');
 
 
-// Route::get('/admin/home', [AdminController::class, 'index'])->name('admin');
-
 
 Route::get('/about', function () {
     return view('aboutUs');
@@ -57,18 +55,18 @@ Route::get('/profile', function () {
 
 
 Route::get('/user', [UserController::class, 'showAllUsers']);
-//Route::get('/package-bookings/{package_id}', [AdminController::class, 'showPackageBookings'])->name('package.bookings');
-//Route::get('/package-bookings', [PackageController::class, 'showBookings'])->name('package.bookings');
-//Route::get('/package-bookings/{{package_id}}', [BookingController::class,'showPackageBookings'])->name('package.bookings');
-//Route::get('/package-bookings/{{ $package->id }}', [BookingController::class,'showPackageBookings']);
 
-Route::get('/package/create', [PackageController::class, 'showCreateForm'])->name('packages.createForm');
-Route::post('/package/create', [PackageController::class, 'create'])->name('packages.create');
-Route::get('/package-bookings/{package_id}', [BookingController::class, 'showPackageBookings'])->name('package.bookings');
-Route::get('/package/update/{id}', [PackageController::class, 'showUpdateForm'])->name('packages.updateForm');
-Route::post('/package/update/{id}', [PackageController::class, 'update'])->name('packages.update');
-Route::get('/package/inactive/{id}', [PackageController::class, 'inactive'])->name('packages.inactive');
-Route::get('/package/delete/{id}', [PackageController::class, 'destroy'])->name('packages.delete');
+// kh (for admin need to auth)
+Route::get('/admin/home', [AdminController::class, 'index'])
+    ->middleware('auth')
+    ->name('admin');
+Route::get('admin/packages/create', [PackageController::class, 'showCreateForm'])->name('packages.createForm');
+Route::post('admin/packages/create', [PackageController::class, 'create'])->name('packages.create');
+Route::get('admin/bookings/{package_id}', [BookingController::class, 'showPackageBookings'])->name('package.bookings');
+Route::get('admin/packages/update/{id}', [PackageController::class, 'showUpdateForm'])->name('packages.updateForm');
+Route::post('admin/packages/update/{id}', [PackageController::class, 'update'])->name('packages.update');
+Route::get('admin/packages/inactive/{id}', [PackageController::class, 'inactive'])->name('packages.inactive');
+Route::get('admin/packages/delete/{id}', [PackageController::class, 'destroy'])->name('packages.delete');
 
 Route::get('/booking/{userId}', [BookingController::class, 'showBooking']);
 
@@ -85,6 +83,4 @@ Route::post('/register', [RegisterController::class, 'register']);
 //     return view('admin/home');
 // })->middleware('auth');
 
-Route::get('/admin/home', [AdminController::class, 'index'])
-    ->middleware('auth')
-    ->name('admin');
+

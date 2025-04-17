@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 
 class PackageController extends Controller
 {
+
     public function show($id)
     {
         $package = Package::findById($id); // Use the scope to find the package by ID
@@ -20,7 +21,7 @@ class PackageController extends Controller
 
     public function showCreateForm()
     {
-        return view('packages.createForm');
+        return view('admin.packages.createForm');
     }
 
     public function create(Request $request)
@@ -30,7 +31,7 @@ class PackageController extends Controller
             'description' => 'required|string',
             'price' => 'required|numeric|min:0',
             'date' => 'required|date|after_or_equal:today',
-            'photo_path' => 'nullable|url' 
+            'photo_path' => 'nullable|url'
         ]);
 
         // Set default active status
@@ -46,7 +47,7 @@ class PackageController extends Controller
     public function showUpdateForm($id)
     {
         $package = Package::findOrFail($id);
-        return view('packages.updateForm', compact('package'));
+        return view('admin.packages.updateForm', compact('package'));
     }
 
     public function update(Request $request, $id)
@@ -56,6 +57,7 @@ class PackageController extends Controller
         $validated = $request->validate([
             'package_name' => 'required|string|max:255',
             'description' => 'required|string',
+            'photo_path' => 'nullable|url'
         ]);
 
         $package->update($validated);
@@ -90,4 +92,6 @@ class PackageController extends Controller
         return redirect()->route('admin')
             ->with('success', 'Package deleted successfully!');
     }
+
+
 }
