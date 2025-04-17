@@ -39,4 +39,18 @@ class HomeController extends Controller
         // Pass the packages to the view
         return view('home', ['packages' => $packages]);
     }
+
+    public function search(Request $request)
+    {
+        $query = $request->input('query');
+        
+        // Perform search query on package name or description
+        $packages =  DB::table('packages')->where('package_name', 'LIKE', "%{$query}%")
+                            ->orWhere('description', 'LIKE', "%{$query}%")
+                            ->where('is_active', true)
+                            ->get();
+
+        // Return the HTML directly for the same view
+        return view('segment.package_grid', ['packages' => $packages])->render();
+       }
 }

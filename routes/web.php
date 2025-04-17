@@ -26,6 +26,7 @@ Auth::routes();
 // routes/web.php
 Route::get('/home', [HomeController::class, 'index']);
 Route::get('/home', [HomeController::class, 'show'])->name('home'); // Show all packages
+Route::get('/search', [HomeController::class, 'search'])->name('packages.search');
 
 Route::get('/about', function () {
     return view('aboutUs');
