@@ -54,7 +54,7 @@ Route::get('/profile', function () {
 })->name('profile');
 
 
-Route::get('/user', [UserController::class, 'showAllUsers']);
+Route::get('/admin/userInfo', [UserController::class, 'showAllUsers']);
 
 // kh (for admin need to auth)
 Route::get('/admin/home', [AdminController::class, 'index'])

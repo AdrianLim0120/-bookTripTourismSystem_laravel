@@ -12,6 +12,6 @@ class UserController extends Controller
     {
         // $data = User::all();
         $data = User::paginate(5);
-        return view('user', ['users' => $data]);
+        return view('/admin/userInfo', ['users' => $data]);
     }
 }
