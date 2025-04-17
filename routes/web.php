@@ -39,7 +39,7 @@ Route::post('/bookings', [PackageController::class, 'book'])
     ->name('bookings.store');
 
 
-Route::get('/admin/home', [AdminController::class, 'index'])->name('admin');
+// Route::get('/admin/home', [AdminController::class, 'index'])->name('admin');
 
 
 Route::get('/about', function () {
@@ -81,6 +81,10 @@ Route::get('/register', [RegisterController::class, 'showRegister'])->name('regi
 Route::post('/register', [RegisterController::class, 'register']);
 
 //admin homepage route
-Route::get('/admin-home', function () {
-    return view('adminHome');
-})->middleware('auth');
+// Route::get('/admin/home', function () {
+//     return view('admin/home');
+// })->middleware('auth');
+
+Route::get('/admin/home', [AdminController::class, 'index'])
+    ->middleware('auth')
+    ->name('admin');

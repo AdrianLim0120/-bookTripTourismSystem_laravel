@@ -55,7 +55,7 @@ class LoginController extends Controller
         if(Auth::attempt($credentials,$request->remember)){
             $request->session()->regenerate();
 
-            return auth()->user()->is_admin?redirect('/admin-home'):redirect('/home');
+            return auth()->user()->is_admin?redirect('/admin/home'):redirect('/home');
         }
 
         return back()->withErrors([
