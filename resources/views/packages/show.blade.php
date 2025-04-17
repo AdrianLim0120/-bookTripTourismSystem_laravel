@@ -1,3 +1,9 @@
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f7f7f7;
+    }
+</style>
 <x-user-header />
 
 <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg mt-10 p-6
