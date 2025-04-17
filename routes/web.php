@@ -34,7 +34,7 @@ Route::get('/search', [HomeController::class, 'search'])->name('packages.search'
 Route::get('/packages/{id}', [PackageController::class, 'show'])->name('packages.show');
 Route::post('/bookings', [PackageController::class, 'book'])
     //  ->middleware('auth')            
-     ->name('bookings.store');
+    ->name('bookings.store');
 
 
 Route::get('/admin', [AdminController::class, 'index'])->name('admin');
@@ -59,9 +59,10 @@ Route::get('/user', [UserController::class, 'showAllUsers']);
 //Route::get('/package-bookings/{{package_id}}', [BookingController::class,'showPackageBookings'])->name('package.bookings');
 //Route::get('/package-bookings/{{ $package->id }}', [BookingController::class,'showPackageBookings']);
 Route::get('/package-bookings/{package_id}', [BookingController::class, 'showPackageBookings'])->name('package.bookings');
-Route::get('/posts/update/{id}', [PackageController::class, 'showUpdateForm']);
-Route::post('/posts/update/{id}', [PostController::class, 'update'])->name('posts.edit');
-
+Route::get('/package/update/{id}', [PackageController::class, 'showUpdateForm'])->name('packages.updateForm');
+Route::post('/package/update/{id}', [PackageController::class, 'update'])->name('packages.update');
+Route::put('/packages/inactive/{id}', [PackageController::class, 'inactive'])
+    ->name('packages.inactive');
 
 
 Route::get('/booking/{userId}', [BookingController::class, 'showBooking']);
