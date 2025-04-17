@@ -42,10 +42,16 @@ class PackageController extends Controller
     public function inactive(Request $request, $id)
     {
         $package = Package::findOrFail($id);
-        
+
         // Update only the is_active column to 0
         $package->update(['is_active' => 0]);
-        
+
         return redirect()->route('admin')->with('success', 'Package marked as inactive!');
+    }
+
+    function destroy($id)
+    {
+        Package::find($id)->delete();
+        return redirect()->route('admin');
     }
 }

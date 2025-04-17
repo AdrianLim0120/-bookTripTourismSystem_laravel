@@ -63,7 +63,7 @@ Route::get('/package/update/{id}', [PackageController::class, 'showUpdateForm'])
 Route::post('/package/update/{id}', [PackageController::class, 'update'])->name('packages.update');
 Route::put('/packages/inactive/{id}', [PackageController::class, 'inactive'])
     ->name('packages.inactive');
-
+Route::get('/packages/delete/{id}', [PackageController::class, 'destroy'])->name('packages.delete');
 
 Route::get('/booking/{userId}', [BookingController::class, 'showBooking']);
 

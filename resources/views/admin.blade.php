@@ -25,11 +25,16 @@
                 <td><a href="{{ route('packages.updateForm', $package->package_id) }}"
                         class="btn btn-sm btn-primary">Edit</a>
                 </td>
+                <td>
+                    <form action="{{route('packages.delete', ['id' => $package->package_id])}}" method="get">
+                        <button class="btn btn-danger me-1">Delete</button>
+                    </form>
+                </td>
                 <td><a href="{{ route('packages.inactive', $package->package_id) }}"
                         class="btn btn-sm btn-primary">Inactive</a>
                 </td>
             </tr>
-            </tr>
+
         @endforeach
     </tbody>
 </table>
