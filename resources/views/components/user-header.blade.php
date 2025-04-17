@@ -13,7 +13,7 @@
 
 <header style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background-color: #f8f9fa;">
     <div class="header-left">
-        <a href="{{ url('/') }}">
+        <a href="{{ url('/home') }}">
             <img src="{{ asset('images/logo.png') }}" alt="BookTrip Logo" style="height: 80px;">
         </a>
     </div>
@@ -23,7 +23,7 @@
             <ul style="display: flex; list-style: none; margin: 0; padding: 0;">
                 <li style="margin-right: 15px;">
                     <a href="{{ url('/home') }}" class="nav-link {{ Request::is('home') ? 'active' : '' }}">
-                        Packages
+                        Home
                     </a>
                 </li>
                 <li style="margin-right: 15px;">
