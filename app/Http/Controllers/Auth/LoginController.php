@@ -52,7 +52,7 @@ class LoginController extends Controller
             'password' => 'required',
         ]);
 
-        if(Auth::attempt($credentials,$request->remember)){
+        if(Auth::attempt($credentials, $request->has('remember'))){
             $request->session()->regenerate();
 
             return auth()->user()->is_admin?redirect('/admin-home'):redirect('/home');
