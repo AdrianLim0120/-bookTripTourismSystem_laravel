@@ -13,6 +13,6 @@ class AdminController extends Controller
         
         $packages = Package::all();
 
-        return view('admin', ['bookedPackages' => $packages]);
+        return view('admin', ['packages' => $packages]);
     }
 }

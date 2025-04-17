@@ -60,4 +60,5 @@ class Package extends Model
     {
         return $query->where('package_id', $id)->first();
     }
+    
 }

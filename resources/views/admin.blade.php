@@ -1,31 +1,3 @@
-<h1>Booked Packages</h1>
-<table border=1>
-    <tr>
-        <td>Package ID</td>
-        <td>Package Name</td>
-        <td>Description</td>
-        <td>Price</td>
-        <td>Number of Bookings</td>
-        <td>Actions</td>
-    </tr>
-    @foreach($bookedPackages as $package)
-        <tr>
-            <td>{{ $package->package_id }}</td>
-            <td>{{ $package->package_name }}</td>
-            <td>{{ $package->description }}</td>
-            <td>{{ $package->price }}</td>
-
-
-        </tr>
-    @endforeach
-</table>
-
-<style>
-    .w-5 {
-        display: none;
-    }
-</style>
-
 <h1>All Packages</h1>
 <table border="1" style="width: 100%; border-collapse: collapse;">
     <thead>
@@ -38,10 +10,11 @@
             <td>Actions</td>
             <td>Actions</td>
             <td>Actions</td>
+            <td>Actions</td>
         </tr>
     </thead>
     <tbody>
-        @foreach($bookedPackages as $package)
+        @foreach($packages as $package)
             <tr>
                 <td>{{ $package->package_id }}</td>
                 <td>{{ $package->package_name }}</td>
@@ -49,6 +22,13 @@
                 <td>{{ number_format($package->price, 2) }}</td>
                 <td>{{ $package->bookings_count ?? count($package->bookings) }}</td>
                 <td><a href="{{ route('package.bookings', $package->package_id) }}">View Bookings</a></td>
+                <td><a href="{{ route('packages.updateForm', $package->package_id) }}"
+                        class="btn btn-sm btn-primary">Edit</a>
+                </td>
+                <td><a href="{{ route('packages.inactive', $package->package_id) }}"
+                        class="btn btn-sm btn-primary">Inactive</a>
+                </td>
+            </tr>
             </tr>
         @endforeach
     </tbody>
