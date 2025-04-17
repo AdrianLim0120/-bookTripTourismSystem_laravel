@@ -19,7 +19,7 @@ class BookingController extends Controller
             $query->where('package_id', $package_id);
         })->get();
 
-        return view('packageBookedUser', [
+        return view('admin.packageBookedUser', [
             'package' => $package,
             'users' => $users
         ]);

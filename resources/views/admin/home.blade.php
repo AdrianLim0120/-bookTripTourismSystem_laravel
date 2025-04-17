@@ -1,75 +1,224 @@
 <x-admin-header />
-<h1>All Packages</h1>
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1>Packages Management</h1>
-    <a href="{{ route('packages.create') }}" class="btn btn-success">
-        <i class="fas fa-plus"></i> Add New Package
-    </a>
-</div>
-<table border="1" style="width: 100%; border-collapse: collapse;">
-    <thead>
-        <tr>
-            <th>Package ID</th>
-            <th>Package Name</th>
-            <th>Description</th>
-            <th>Price</th>
-            <th>Number of Bookings</th>
-            <td>Actions</td>
-            <td>Actions</td>
-            <td>Actions</td>
-            <td>Actions</td>
-        </tr>
-    </thead>
-    <tbody>
+
+<div class="admin-packages-container">
+    <h1>All Packages</h1>
+    <div class="admin-header">
+        <h1>Packages Management</h1>
+        <a href="{{ route('packages.createForm') }}" class="btn btn-success">
+            <i class="fas fa-plus"></i> Add New Package
+        </a>
+    </div>
+
+    <!-- Converted table to card grid -->
+    <div id="packageGrid">
         @foreach($packages as $package)
-            <tr>
-                <td>{{ $package->package_id }}</td>
-                <td>{{ $package->package_name }}</td>
-                <td>{{ $package->description }}</td>
-                <td>{{ number_format($package->price, 2) }}</td>
-                <td>{{ $package->bookings_count ?? count($package->bookings) }}</td>
-                <td><a href="{{ route('package.bookings', $package->package_id) }}">View Bookings</a></td>
-                <td><a href="{{ route('packages.updateForm', $package->package_id) }}"
-                        class="btn btn-sm btn-primary">Edit</a>
-                </td>
-                <td>
-                    <form action="{{route('packages.delete', ['id' => $package->package_id])}}" method="get">
-                        <button class="btn btn-danger me-1">Delete</button>
+        <div class="package-card">
+            <div class="package-image">
+                @if($package->photo_path)
+                <img src="{{ $package->photo_path }}" alt="{{ $package->package_name }}">
+                @else
+                <div class="no-image">No Image</div>
+                @endif
+            </div>
+            
+            <div class="package-content">
+                <h3>{{ $package->package_name }}</h3>
+                <p class="package-id">ID: {{ $package->package_id }}</p>
+                <p class="package-description">{{ Str::limit($package->description, 80) }}</p>
+                
+                <div class="package-meta">
+                    <span class="price">RM {{ number_format($package->price, 2) }}</span>
+                    <span class="bookings">{{ $package->bookings_count ?? count($package->bookings) }} Bookings</span>
+                </div>
+                
+                <div class="package-actions">
+                    <a href="{{ route('package.bookings', $package->package_id) }}" class="btn-action view-bookings">
+                        <i class="fas fa-list"></i> View Bookings
+                    </a>
+                    <a href="{{ route('packages.updateForm', $package->package_id) }}" class="btn-action edit">
+                        <i class="fas fa-edit"></i> Edit
+                    </a>
+                    <form action="{{ route('packages.delete', $package->package_id) }}" method="get" class="action-form">
+                        <button type="submit" class="btn-action delete">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
                     </form>
-                </td>
-                <td>
-                    <form action="{{route('packages.inactive', ['id' => $package->package_id])}}" method="get">
-                        <button class="btn btn-danger me-1">Inactive</button>
+                    <form action="{{ route('packages.inactive', $package->package_id) }}" method="get" class="action-form">
+                        <button type="submit" class="btn-action inactive">
+                            <i class="fas fa-toggle-off"></i> Inactive
+                        </button>
                     </form>
-                </td>
-
-            </tr>
-
+                </div>
+            </div>
+        </div>
         @endforeach
-    </tbody>
-</table>
+    </div>
+</div>
 
 <style>
-    .w-5 {
-        display: none;
+    /* Base styles from your original card design */
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f7f7f7;
     }
 
-    table {
-        margin-top: 20px;
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
     }
 
-    th,
-    td {
-        padding: 8px;
-        text-align: left;
-        border-bottom: 1px solid #ddd;
+    .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding: 0 20px;
     }
 
-    th {
-        background-color: #f2f2f2;
+    #packageGrid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 20px;
+        padding: 20px;
     }
 
-    tr:hover {
-        background-color: #f5f5f5;
+    /* Package card styling */
+    .package-card {
+        position: relative;
+        background-color: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: transform 0.3s ease-in-out;
+        height: auto;
+    }
+
+    .package-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .package-image {
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+    }
+
+    .package-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .no-image {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eee;
+        color: #777;
+    }
+
+    .package-content {
+        padding: 15px;
+    }
+
+    .package-content h3 {
+        margin: 0 0 10px 0;
+        font-size: 1.25rem;
+        color: #2b2b2b;
+    }
+
+    .package-id {
+        font-size: 0.8rem;
+        color: #666;
+        margin: 0 0 10px 0;
+    }
+
+    .package-description {
+        font-size: 0.875rem;
+        color: #333;
+        margin: 0 0 15px 0;
+    }
+
+    .package-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+    }
+
+    .price {
+        font-weight: bold;
+        color: #2b2b2b;
+    }
+
+    .bookings {
+        font-size: 0.8rem;
+        color: #666;
+    }
+
+    .package-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        border-radius: 4px;
+        text-decoration: none;
+        transition: background-color 0.3s;
+    }
+
+    .view-bookings {
+        background-color: #17a2b8;
+        color: white;
+    }
+
+    .edit {
+        background-color: #ffc107;
+        color: #212529;
+    }
+
+    .delete {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .inactive {
+        background-color: #6c757d;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .action-form {
+        margin: 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+        #packageGrid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 640px) {
+        #packageGrid {
+            grid-template-columns: 1fr;
+        }
+        
+        .admin-header {
+            flex-direction: column;
+            gap: 10px;
+        }
     }
 </style>
