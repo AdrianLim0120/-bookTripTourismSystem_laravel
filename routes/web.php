@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\HomeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,9 +23,9 @@ Route::get('/', function () {
 Auth::routes();
 
 // Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-Route::get('/home', function () {
-    return view('home');
-})->name('home');
+// routes/web.php
+Route::get('/home', [HomeController::class, 'index']);
+Route::get('/home', [HomeController::class, 'show'])->name('home'); // Show all packages
 
 Route::get('/about', function () {
     return view('aboutUs');
