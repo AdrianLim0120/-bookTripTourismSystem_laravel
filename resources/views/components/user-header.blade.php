@@ -6,7 +6,7 @@
     }
 
     .nav-link.active {
-        color:#ffffff;
+        color: #ffffff;
         font-weight: bold;
     }
 </style>
@@ -38,11 +38,17 @@
                 </li>
             </ul>
         </nav>
-
+        
         <!-- Human Icon -->
-        <a href="{{ url('/profile') }}" style="margin-right: 15px; text-decoration: none; color: #333;">
-            <i class="fa-solid fa-user" style="font-size: 24px;"></i>
-        </a>
+        @if (Auth::check())
+            <a href="{{ route('profile') }}" style="margin-right: 15px; text-decoration: none; color: #333;">
+                <i class="fa-solid fa-user" style="font-size: 24px;"></i>
+            </a>
+        @else
+            <a href="{{ route('login') }}" style="margin-right: 15px; text-decoration: none; color: #333;">
+                <i class="fa-solid fa-user" style="font-size: 24px;"></i>
+            </a>
+        @endif
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" title="Logout" style="background: none; border: none; cursor: pointer;">

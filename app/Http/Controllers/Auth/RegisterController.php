@@ -16,7 +16,7 @@ class RegisterController extends Controller
         $this->middleware('guest')->except('logout');
     }
 
-    public function showRegisterForm()
+    public function showRegister()
     {
         return view('auth.register');
     }
@@ -37,9 +37,7 @@ class RegisterController extends Controller
         $user->is_admin = 0; 
         $user->save();
 
-        Auth::login($user);
-
-        return redirect()->intended('/login');
+        return redirect()->route('login')->with('success', 'Registration successful! Please login.');
     }
 
 }
