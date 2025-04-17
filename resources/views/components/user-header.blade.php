@@ -6,7 +6,7 @@
     }
 
     .nav-link.active {
-        color: #ffffff; 
+        color:#ffffff;
         font-weight: bold;
     }
 </style>
@@ -43,5 +43,12 @@
         <a href="{{ url('/profile') }}" style="margin-right: 15px; text-decoration: none; color: #333;">
             <i class="fa-solid fa-user" style="font-size: 24px;"></i>
         </a>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" title="Logout" style="background: none; border: none; cursor: pointer;">
+                <i class="fa fa-sign-out-alt fa-lg"></i>
+            </button>
+        </form>
+
     </div>
 </header>
