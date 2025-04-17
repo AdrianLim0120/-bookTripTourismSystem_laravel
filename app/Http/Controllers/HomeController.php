@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Package;  
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
 {
@@ -22,21 +22,23 @@ class HomeController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-
-    public function index()
+    
+    function index()
     {
-        // Fetch all packages from the database
-        $packages = DB::table('packages')->get();
-
-        // Pass the packages to the view
-        return view('home', ['packages' => $packages]);
+        $packages = Package::active()->get();
+        return view('home', compact('packages'));
     }
     
-    function show()
+    public function search(Request $request)
     {
-        // Fetch all packages from the database
-        $packages = DB::table('packages')->where('is_active', '1')->get();
-        // Pass the packages to the view
-        return view('home', ['packages' => $packages]);
+        $term = $request->input('query', '');
+    
+        $packages = Package::active()
+            ->when($term, function ($q) use ($term) {
+                $q->search($term);     // now both scopes exist
+            })
+            ->get();
+    
+        return view('segment.package_grid', compact('packages'))->render();
     }
 }

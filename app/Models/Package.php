@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Packages extends Model
+class Package extends Model
 {
     use HasFactory;
 
@@ -25,6 +25,7 @@ class Packages extends Model
         'price',
         'date',
         'is_active',
+        'photo_path',
     ];
 
     // Optionally cast attributes to their native types for ease of use
@@ -33,4 +34,31 @@ class Packages extends Model
         'date'      => 'date',
         'is_active' => 'boolean',
     ];
+
+    public function bookings() {
+        return $this->hasMany(Booking::class, 'package_id');
+    }
+
+    
+    //home controller index
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', 1);
+    }
+
+    //home controller search ajax
+    public function scopeSearch($query, $term)
+    {
+        $term = "%{$term}%";
+        return $query->where(function ($q) use ($term) {
+            $q->where('package_name', 'LIKE', $term);
+        });
+    }
+
+    //package controller show
+    public function scopeFindById($query, $id)
+    {
+        return $query->where('package_id', $id)->first();
+    }
+    
 }

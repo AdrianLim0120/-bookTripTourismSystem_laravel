@@ -1,9 +1,12 @@
 <?php
 
+use Illuminate\Foundation\Console\PackageDiscoverCommand;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PackageController;
+use App\Http\Controllers\AdminController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,9 +26,19 @@ Route::get('/', function () {
 Auth::routes();
 
 // Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-// routes/web.php
-Route::get('/home', [HomeController::class, 'index']);
-Route::get('/home', [HomeController::class, 'show'])->name('home'); // Show all packages
+// Route::get('/home', [HomeController::class, 'index']);
+Route::get('/home', [HomeController::class, 'index'])->name('home'); // Show all packages
+Route::get('/search', [HomeController::class, 'search'])->name('packages.search');
+
+
+Route::get('/packages/{id}', [PackageController::class, 'show'])->name('packages.show');
+Route::post('/bookings', [PackageController::class, 'book'])
+    //  ->middleware('auth')            
+    ->name('bookings.store');
+
+
+Route::get('/admin', [AdminController::class, 'index'])->name('admin');
+
 
 Route::get('/about', function () {
     return view('aboutUs');
@@ -42,7 +55,17 @@ Route::get('/profile', function () {
 
 
 Route::get('/user', [UserController::class, 'showAllUsers']);
-
+//Route::get('/package-bookings/{package_id}', [AdminController::class, 'showPackageBookings'])->name('package.bookings');
+//Route::get('/package-bookings', [PackageController::class, 'showBookings'])->name('package.bookings');
+//Route::get('/package-bookings/{{package_id}}', [BookingController::class,'showPackageBookings'])->name('package.bookings');
+//Route::get('/package-bookings/{{ $package->id }}', [BookingController::class,'showPackageBookings']);
+Route::get('/package-bookings/{package_id}', [BookingController::class, 'showPackageBookings'])->name('package.bookings');
+Route::get('/package/update/{id}', [PackageController::class, 'showUpdateForm'])->name('packages.updateForm');
+Route::post('/package/update/{id}', [PackageController::class, 'update'])->name('packages.update');
+Route::put('/packages/inactive/{id}', [PackageController::class, 'inactive'])
+    ->name('packages.inactive');
+Route::get('/packages/delete/{id}', [PackageController::class, 'destroy'])->name('packages.delete');
 
 Route::get('/booking/{userId}', [BookingController::class, 'showBooking']);
+
 
