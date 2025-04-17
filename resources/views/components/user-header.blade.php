@@ -11,7 +11,7 @@
     }
 </style>
 
-<header style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background-color:rgb(165, 165, 165); margin:0;">
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background-color:rgb(194, 194, 194); margin:0;">
     <div class="header-left">
         <a href="{{ url('/home') }}">
             <img src="{{ asset('images/logo.png') }}" alt="BookTrip Logo" style="height: 80px;">
