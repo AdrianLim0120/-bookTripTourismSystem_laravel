@@ -1,36 +1,41 @@
 <x-admin-header />
 
-<div class="admin-packages-container">
-    <h1>All Packages</h1>
-    <div class="admin-header">
-        <h1>Packages Management</h1>
-        <a href="{{ route('packages.createForm') }}" class="btn btn-success">
-            <i class="fas fa-plus"></i> Add New Package
+<div class="admin-header-container">
+    <div class="admin-header-content">
+        <h1 class="admin-title">
+            <i class="fas fa-box-open header-icon"></i>
+            Packages Management
+        </h1>
+        <a href="{{ route('packages.createForm') }}" class="btn-create-package">
+            <i class="fas fa-plus"></i>
+            <span>Add New Package</span>
         </a>
     </div>
+    <div class="admin-header-divider"></div>
+</div>
 
-    <!-- Converted table to card grid -->
-    <div id="packageGrid">
-        @foreach($packages as $package)
+<!-- Converted table to card grid -->
+<div id="packageGrid">
+    @foreach($packages as $package)
         <div class="package-card">
             <div class="package-image">
                 @if($package->photo_path)
-                <img src="{{ $package->photo_path }}" alt="{{ $package->package_name }}">
+                    <img src="{{ $package->photo_path }}" alt="{{ $package->package_name }}">
                 @else
-                <div class="no-image">No Image</div>
+                    <div class="no-image">No Image</div>
                 @endif
             </div>
-            
+
             <div class="package-content">
                 <h3>{{ $package->package_name }}</h3>
                 <p class="package-id">ID: {{ $package->package_id }}</p>
                 <p class="package-description">{{ Str::limit($package->description, 80) }}</p>
-                
+
                 <div class="package-meta">
                     <span class="price">RM {{ number_format($package->price, 2) }}</span>
                     <span class="bookings">{{ $package->bookings_count ?? count($package->bookings) }} Bookings</span>
                 </div>
-                
+
                 <div class="package-actions">
                     <a href="{{ route('package.bookings', $package->package_id) }}" class="btn-action view-bookings">
                         <i class="fas fa-list"></i> View Bookings
@@ -51,30 +56,78 @@
                 </div>
             </div>
         </div>
-        @endforeach
-    </div>
+    @endforeach
+</div>
 </div>
 
 <style>
-    /* Base styles from your original card design */
+    /* Base styles */
     body {
         font-family: 'Arial', sans-serif;
         background-color: #f7f7f7;
+        padding: 20px;
     }
 
-    h1 {
-        text-align: center;
-        margin-bottom: 20px;
+    /* Header styles */
+    .admin-header-container {
+        margin-bottom: 2rem;
     }
 
-    .admin-header {
+    .admin-header-content {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 20px;
-        padding: 0 20px;
+        padding: 0 1rem;
     }
 
+    .admin-title {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .header-icon {
+        color: #7f8c8d;
+        font-size: 1.5rem;
+    }
+
+    .btn-create-package {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.65rem 1.15rem;
+        background-color: #a0d9b4;
+        color: #2c3e50;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 500;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.2s ease;
+    }
+
+    .btn-create-package:hover {
+        background-color: #8bc9a3;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-create-package i {
+        font-size: 0.9rem;
+        color: #2c3e50;
+    }
+
+    .admin-header-divider {
+        height: 1px;
+        background-color: #ecf0f1;
+        margin-top: 1.25rem;
+    }
+
+    /* Package grid styles */
     #packageGrid {
         display: grid;
         gap: 20px;
@@ -159,6 +212,7 @@
         color: #666;
     }
 
+    /* Action buttons */
     .package-actions {
         display: flex;
         flex-wrap: wrap;
@@ -211,11 +265,28 @@
         }
     }
 
+    @media (max-width: 768px) {
+        .admin-header-content {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .admin-title {
+            font-size: 1.5rem;
+        }
+
+        .btn-create-package {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
     @media (max-width: 640px) {
         #packageGrid {
             grid-template-columns: 1fr;
         }
-        
+
         .admin-header {
             flex-direction: column;
             gap: 10px;
