@@ -1,3 +1,4 @@
+<x-admin-header />
 <h1>All Packages</h1>
 <table border="1" style="width: 100%; border-collapse: collapse;">
     <thead>
