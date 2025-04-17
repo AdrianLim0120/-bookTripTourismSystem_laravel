@@ -1,6 +1,6 @@
 @forelse ($packages as $package)
-    <div
-        class="rounded-2xl shadow-lg bg-white hover:shadow-xl transition p-4 flex flex-col" data-package-id="{{ $package->id }}">
+    <a href="{{ route('packages.show', $package->package_id) }}" 
+        class="rounded-2xl shadow-lg bg-white hover:shadow-xl transition p-4 flex flex-col" data-package-id="{{ $package->package_id }}">
         <img src="{{ asset($package->photo_path) }}"
                 class="w-full h-56 object-cover rounded-xl mb-4">
 
@@ -14,7 +14,7 @@
                 RM {{ number_format($package->price, 2) }}
             </span>
         </div>
-    </div>
+    </a>
 @empty
     <p class="col-span-full text-center text-gray-500">
         No active packages for now...... Please check back soon!

@@ -30,10 +30,10 @@ Route::get('/home', [HomeController::class, 'index'])->name('home'); // Show all
 Route::get('/search', [HomeController::class, 'search'])->name('packages.search');
 
 
-// Route::get('/packages/{id}', [PackageController::class, 'show'])->name('packages.show');
-// Route::post('/bookings', [PackageController::class, 'book'])
-//     //  ->middleware('auth')            
-//      ->name('bookings.store');
+Route::get('/packages/{id}', [PackageController::class, 'show'])->name('packages.show');
+Route::post('/bookings', [PackageController::class, 'book'])
+    //  ->middleware('auth')            
+     ->name('bookings.store');
 
 
 Route::get('/about', function () {

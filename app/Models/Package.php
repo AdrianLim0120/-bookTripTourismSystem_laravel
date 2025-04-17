@@ -35,16 +35,24 @@ class Package extends Model
         'is_active' => 'boolean',
     ];
 
+    //home controller index
     public function scopeActive($query)
     {
         return $query->where('is_active', 1);
     }
 
+    //home controller search ajax
     public function scopeSearch($query, $term)
     {
         $term = "%{$term}%";
         return $query->where(function ($q) use ($term) {
             $q->where('package_name', 'LIKE', $term);
         });
+    }
+
+    //package controller show
+    public function scopeFindById($query, $id)
+    {
+        return $query->where('package_id', $id)->first();
     }
 }

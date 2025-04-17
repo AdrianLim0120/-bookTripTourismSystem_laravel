@@ -4,25 +4,25 @@
     $(document).ready(function () {
         $('#searchInput').on('keyup', function () {
             let query = $(this).val();
-            
-            if (query.length >= 1) { 
+
+            if (query.length >= 1) {
                 $.ajax({
-                    url: "{{ route('packages.search') }}",  
+                    url: "{{ route('packages.search') }}",
                     type: "GET",
                     data: {
                         query: query,
                     },
                     success: function (data) {
-                        $('#packageGrid').html(data); 
-                        
+                        $('#packageGrid').html(data);
+
                     }
                 });
             } else {
                 $.ajax({
-                    url: "{{ route('packages.search') }}",  
+                    url: "{{ route('packages.search') }}",
                     type: "GET",
                     success: function (data) {
-                        $('#packageGrid').html(data); 
+                        $('#packageGrid').html(data);
                     }
                 });
             }
@@ -36,7 +36,8 @@
         background-color: #f7f7f7;
     }
 
-    h1, p {
+    h1,
+    p {
         text-align: center;
         margin-bottom: 20px;
     }
@@ -58,7 +59,7 @@
     #packageGrid {
         display: grid;
         gap: 20px;
-        grid-template-columns: repeat(3, 1fr); 
+        grid-template-columns: repeat(3, 1fr);
         margin: 20px;
         padding: 20px;
     }
@@ -66,54 +67,63 @@
     /* For smaller screens - 1 card per row */
     @media (max-width: 640px) {
         #packageGrid {
-            grid-template-columns: 1fr; 
+            grid-template-columns: 1fr;
         }
     }
 
     /* For medium screens - 2 cards per row */
     @media (min-width: 641px) and (max-width: 1024px) {
         #packageGrid {
-            grid-template-columns: repeat(2, 1fr); 
+            grid-template-columns: repeat(2, 1fr);
         }
     }
 
     /* Card style */
-    #packageGrid > div {
+    #packageGrid>a {
         position: relative;
         background-color: white;
         border-radius: 15px;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         overflow: hidden;
         transition: transform 0.3s ease-in-out;
-        height: 330px; 
+        height: 330px;
     }
 
-    section.grid > div:hover {
-        transform: translateY(-5px);  
+    #packageGrid a,
+    #packageGrid a:visited,
+    #packageGrid a:hover,
+    #packageGrid a:focus {
+        text-decoration: none;
+        color: inherit;     
+    }
+
+
+    section.grid>a:hover {
+        transform: translateY(-5px);
         box-shadow: 0 8px 10px rgba(0, 0, 0, 0.15);
     }
 
-    section.grid > div img {
+    section.grid>a img {
         width: 100%;
         height: 200px;
         object-fit: cover;
         border-radius: 15px 15px 0 0;
     }
 
-    section.grid > div .mt-auto {
+    section.grid>a .mt-auto {
         padding: 10px 80px;
         display: flex;
         justify-content: space-between;
         align-items: center;
     }
 
-    section.grid > div .mt-auto span {
+    section.grid>a .mt-auto span {
         font-size: 1.25rem;
         color: #2b2b2b;
         font-weight: bold;
     }
 
-    section.grid > div .mt-auto a {
+    section.grid>a .mt-auto a {
         display: inline-block;
         padding: 8px 12px;
         background-color: #00aaff;
@@ -124,7 +134,7 @@
         transition: background-color 0.3s;
     }
 
-    section.grid > div .mt-auto a:hover {
+    section.grid>a .mt-auto a:hover {
         background-color: #0077cc;
     }
 </style>
@@ -132,29 +142,32 @@
 <x-user-header />
 <h1>Welcome to BookTrip.com</h1>
 
-<p>BookTrip.com is your one-stop solution for all your travel needs. Whether you're looking for flights, hotels, or vacation packages, we've got you covered.</p>
+<p>BookTrip.com is your one-stop solution for all your travel needs. Whether you're looking for flights, hotels, or
+    vacation packages, we've got you covered.</p>
 
 <div class="search-container" style="text-align: center; margin-bottom: 20px;">
-    <input type="text" id="searchInput" class="search-input" placeholder="Search for packages..." style="padding: 10px; width: 300px; border-radius: 5px; border: 1px solid #ccc;">
+    <input type="text" id="searchInput" class="search-input" placeholder="Search for packages..."
+        style="padding: 10px; width: 300px; border-radius: 5px; border: 1px solid #ccc;">
 </div>
 
-<section id="packageGrid" class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" style="margin:20px; padding:20px;">
+<section id="packageGrid" class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+    style="margin:20px; padding:20px;">
     @forelse ($packages as $package)
-        <div
-            class="rounded-2xl shadow-lg bg-white hover:shadow-xl transition p-4 flex flex-col" data-package-id="{{ $package->id }}">
-            <img src="{{ asset($package->photo_path) }}"
-                 class="w-full h-56 object-cover rounded-xl mb-4">
+        <a href="{{ route('packages.show', $package->package_id) }}"
+            class="rounded-2xl shadow-lg bg-white hover:shadow-xl transition p-4 flex flex-col"
+            data-package-id="{{ $package->package_id }}">
+            <img src="{{ asset($package->photo_path) }}" class="w-full h-56 object-cover rounded-xl mb-4">
             <h1 class="text-lg font-semibold mb-2">{{ $package->package_name }}</h1>
 
             <div class="mt-auto pt-4 flex items-center justify-between">
                 <span class="text-sm text-gray-600">
-                    {{ date('M d, Y', strtotime($package->date)) }}  <!-- Format date as desired -->
+                    {{ date('M d, Y', strtotime($package->date)) }} <!-- Format date as desired -->
                 </span>
                 <span class="text-primary font-bold">
                     RM {{ number_format($package->price, 2) }}
                 </span>
             </div>
-        </div>
+        </a>
     @empty
         <p class="col-span-full text-center text-gray-500">
             No active packages for now...... Please check back soon!
