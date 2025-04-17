@@ -42,7 +42,7 @@
         button {
             width: 100%;
             padding: 10px;
-            margin: 8px 0;
+            margin: 8px 0 2px;
             border-radius: 5px;
             font-size: 14px;
         }
@@ -55,7 +55,6 @@
 
         button {
             background-color: #5a9bcf;
-            /* updated softer color */
             color: white;
             border: none;
             font-weight: bold;
@@ -78,6 +77,13 @@
             text-decoration: none;
             font-weight: bold;
         }
+
+        .error {
+            color: #cc0000;
+            font-size: 13px;
+            font-family: 'Arial', sans-serif;
+            margin-bottom: 5px;
+        }
     </style>
 </head>
 
@@ -88,17 +94,39 @@
             <form method="POST" action="{{ route('register') }}">
                 @csrf
                 <h2>SIGN UP</h2>
-                <input type="text" name="name" placeholder="Name" required>
-                <input type="email" name="email" placeholder="Email" required>
-                <input type="text" name="contact_number" placeholder="Contact Number" required>
+
+                <input type="text" name="name" placeholder="Name" value="{{ old('name') }}" required>
+                @error('name')
+                    <div class="error">{{ $message }}</div>
+                @enderror
+
+                <input type="email" name="email" placeholder="Email" value="{{ old('email') }}" required>
+                @error('email')
+                    <div class="error">{{ $message }}</div>
+                @enderror
+
+                <input type="text" name="contact_number" placeholder="Contact Number"
+                    value="{{ old('contact_number') }}" required>
+                @error('contact_number')
+                    <div class="error">{{ $message }}</div>
+                @enderror
+
                 <input type="password" name="password" placeholder="Password" required>
+                @error('password')
+                    <div class="error">{{ $message }}</div>
+                @enderror
+
                 <input type="password" name="password_confirmation" placeholder="Confirm Password" required>
+                @error('password_confirmation')
+                    <div class="error">{{ $message }}</div>
+                @enderror
+
                 <button type="submit">SIGN UP</button>
+
                 <div class="toggle-link">Already a user? <a href="{{ route('login') }}">LOGIN</a></div>
             </form>
         </div>
     </div>
-
 </body>
 
 </html>
