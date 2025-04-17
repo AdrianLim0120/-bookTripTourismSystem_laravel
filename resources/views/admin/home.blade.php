@@ -1,5 +1,11 @@
 <x-admin-header />
 <h1>All Packages</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Packages Management</h1>
+    <a href="{{ route('packages.create') }}" class="btn btn-success">
+        <i class="fas fa-plus"></i> Add New Package
+    </a>
+</div>
 <table border="1" style="width: 100%; border-collapse: collapse;">
     <thead>
         <tr>
@@ -31,9 +37,12 @@
                         <button class="btn btn-danger me-1">Delete</button>
                     </form>
                 </td>
-                <td><a href="{{ route('packages.inactive', $package->package_id) }}"
-                        class="btn btn-sm btn-primary">Inactive</a>
+                <td>
+                    <form action="{{route('packages.inactive', ['id' => $package->package_id])}}" method="get">
+                        <button class="btn btn-danger me-1">Inactive</button>
+                    </form>
                 </td>
+
             </tr>
 
         @endforeach

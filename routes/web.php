@@ -61,12 +61,14 @@ Route::get('/user', [UserController::class, 'showAllUsers']);
 //Route::get('/package-bookings', [PackageController::class, 'showBookings'])->name('package.bookings');
 //Route::get('/package-bookings/{{package_id}}', [BookingController::class,'showPackageBookings'])->name('package.bookings');
 //Route::get('/package-bookings/{{ $package->id }}', [BookingController::class,'showPackageBookings']);
+
+Route::get('/package/create', [PackageController::class, 'showCreateForm'])->name('packages.createForm');
+Route::post('/package/create', [PackageController::class, 'create'])->name('packages.create');
 Route::get('/package-bookings/{package_id}', [BookingController::class, 'showPackageBookings'])->name('package.bookings');
 Route::get('/package/update/{id}', [PackageController::class, 'showUpdateForm'])->name('packages.updateForm');
 Route::post('/package/update/{id}', [PackageController::class, 'update'])->name('packages.update');
-Route::put('/packages/inactive/{id}', [PackageController::class, 'inactive'])
-    ->name('packages.inactive');
-Route::get('/packages/delete/{id}', [PackageController::class, 'destroy'])->name('packages.delete');
+Route::get('/package/inactive/{id}', [PackageController::class, 'inactive'])->name('packages.inactive');
+Route::get('/package/delete/{id}', [PackageController::class, 'destroy'])->name('packages.delete');
 
 Route::get('/booking/{userId}', [BookingController::class, 'showBooking']);
 
