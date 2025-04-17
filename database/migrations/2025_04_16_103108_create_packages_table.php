@@ -20,6 +20,7 @@ class CreatePackagesTable extends Migration
             $table->double('price', 8, 2);
             $table->date('date');
             $table->boolean('is_active')->default(true);
+            $table->string('photo_path')->nullable();
         });
     }
 

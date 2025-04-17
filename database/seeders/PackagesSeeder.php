@@ -21,6 +21,7 @@ class PackagesSeeder extends Seeder
             'price' => 150.00,
             'date' => '2025-05-01',
             'is_active' => true,
+            'photo_path' => 'images/kl_pic.jpg',
         ]);
 
         Packages::create([
@@ -29,6 +30,7 @@ class PackagesSeeder extends Seeder
             'price' => 200.00,
             'date' => '2025-06-15',
             'is_active' => true,
+            'photo_path' => 'images/johor_pic.jpg',
         ]);
 
         Packages::create([
@@ -37,6 +39,7 @@ class PackagesSeeder extends Seeder
             'price' => 350.00,
             'date' => '2025-07-10',
             'is_active' => true,
+            'photo_path' => 'images/sabah_pic.webp',
         ]);
 
         Packages::create([
@@ -45,6 +48,7 @@ class PackagesSeeder extends Seeder
             'price' => 250.00,
             'date' => '2025-08-20',
             'is_active' => true,
+            'photo_path' => 'images/sarawak_pic.webp',
         ]);
 
         Packages::create([
@@ -53,6 +57,7 @@ class PackagesSeeder extends Seeder
             'price' => 180.00,
             'date' => '2025-09-05',
             'is_active' => true,
+            'photo_path' => 'images/penang_pic.jpg',
         ]);
     }
 }
