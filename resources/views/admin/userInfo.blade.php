@@ -1,3 +1,4 @@
+<x-admin-header></x-admin-header>
 <h1>Users data</h1>
 
 <table border=1>
@@ -18,7 +19,7 @@
             <td>{{$user->contact_number }}</td>
             <td><a href="/booking/{{ $user->user_id }}">View Booking</a></td>
             <!-- <td><a href="/deleteUser/{{ $user->id }}">Delete</a></td>
-                                            <td><a href="/editUser/{{ $user->id }}">Edit</a></td> -->
+                                                    <td><a href="/editUser/{{ $user->id }}">Edit</a></td> -->
         </tr>
     @endforeach
 </table>

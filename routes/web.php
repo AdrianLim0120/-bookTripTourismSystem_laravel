@@ -56,7 +56,7 @@ Route::get('/profile', function () {
 })->name('profile');
 
 
-Route::get('/user', [UserController::class, 'showAllUsers']);
+Route::get('/admin/userInfo', [UserController::class, 'showAllUsers']);
 //Route::get('/package-bookings/{package_id}', [AdminController::class, 'showPackageBookings'])->name('package.bookings');
 //Route::get('/package-bookings', [PackageController::class, 'showBookings'])->name('package.bookings');
 //Route::get('/package-bookings/{{package_id}}', [BookingController::class,'showPackageBookings'])->name('package.bookings');
