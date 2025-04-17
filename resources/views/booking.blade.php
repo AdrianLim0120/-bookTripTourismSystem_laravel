@@ -1,6 +1,6 @@
 <x-admin-header></x-admin-header>
 
-<h1 style="text-align: center; margin: 20px 0;">Bookings for User ID: {{ $userId }}</h1>
+<h1 style="text-align: center; margin: 20px 0;">Bookings for {{ $user->name }}</h1>
 
 @php
     $packageMap = $packages->keyBy('package_id');
