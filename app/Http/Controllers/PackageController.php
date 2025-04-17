@@ -18,6 +18,30 @@ class PackageController extends Controller
         return view('packages.show', compact('package'));
     }
 
+    public function showCreateForm()
+    {
+        return view('packages.createForm');
+    }
+
+    public function create(Request $request)
+    {
+        $validated = $request->validate([
+            'package_name' => 'required|string|max:255',
+            'description' => 'required|string',
+            'price' => 'required|numeric|min:0',
+            'date' => 'required|date|after_or_equal:today',
+            'photo_path' => 'nullable|url' 
+        ]);
+
+        // Set default active status
+        $validated['is_active'] = true;
+
+        Package::create($validated);
+
+        return redirect()->route('admin')
+            ->with('success', 'Package created successfully!');
+    }
+
 
     public function showUpdateForm($id)
     {
@@ -39,19 +63,31 @@ class PackageController extends Controller
         return redirect()->route('admin')->with('success', 'Package updated successfully!');
     }
 
-    public function inactive(Request $request, $id)
+    public function inactive($id)
     {
-        $package = Package::findOrFail($id);
-
         // Update only the is_active column to 0
-        $package->update(['is_active' => 0]);
+        Package::findOrFail($id)->update(['is_active' => 0]);
 
         return redirect()->route('admin')->with('success', 'Package marked as inactive!');
     }
 
     function destroy($id)
     {
-        Package::find($id)->delete();
-        return redirect()->route('admin');
+        // Package::find($id)->delete();
+        // return redirect()->route('admin');
+
+        $package = Package::findOrFail($id);
+
+        $bookingCount = $package->bookings()->count();
+
+        if ($bookingCount > 0) {
+            return redirect()->route('admin')
+                ->with('error', "Cannot delete package - it has $bookingCount booking(s)!");
+        }
+
+        $package->delete();
+
+        return redirect()->route('admin')
+            ->with('success', 'Package deleted successfully!');
     }
 }
