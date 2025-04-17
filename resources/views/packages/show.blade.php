@@ -5,8 +5,7 @@
     }
 
     img {
-        max-height: 450px;
-        height: auto;
+        height: 400px;
         border-radius: 5%;
     }
 
@@ -16,12 +15,12 @@
 
     .left {
         float:left;
-        width: 40%;
+        width: 30%;
     }
 
     .right {
         float:right;
-        width: 55%;
+        width: 60%;
     }
 
     input {
