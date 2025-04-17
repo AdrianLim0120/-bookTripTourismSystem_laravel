@@ -1,9 +1,11 @@
 <?php
 
+use Illuminate\Foundation\Console\PackageDiscoverCommand;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PackageController;
 use App\Http\Controllers\AdminController;
 
 /*
@@ -24,10 +26,16 @@ Route::get('/', function () {
 Auth::routes();
 
 // Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-// routes/web.php
-Route::get('/home', [HomeController::class, 'index']);
-Route::get('/home', [HomeController::class, 'show'])->name('home'); // Show all packages
+// Route::get('/home', [HomeController::class, 'index']);
+Route::get('/home', [HomeController::class, 'index'])->name('home'); // Show all packages
 Route::get('/search', [HomeController::class, 'search'])->name('packages.search');
+
+
+Route::get('/packages/{id}', [PackageController::class, 'show'])->name('packages.show');
+Route::post('/bookings', [PackageController::class, 'book'])
+    //  ->middleware('auth')            
+     ->name('bookings.store');
+
 
 Route::get('/admin', [AdminController::class, 'index'])->name('admin');
 
