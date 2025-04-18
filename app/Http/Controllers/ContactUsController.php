@@ -10,9 +10,6 @@ class ContactUsController extends Controller
 {
     public function index()
     {
-        if (Gate::denies('access-user')) {
-            abort(403, 'Only users can access this page.');
-        }
         return view('contactUs');
     }
     public function store(Request $request){
