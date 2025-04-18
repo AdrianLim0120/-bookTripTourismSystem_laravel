@@ -44,7 +44,8 @@
 
         <!-- Human Icon -->
         @if (Auth::check())
-            <a href="{{ route('profile') }}" style="margin-right: 15px; text-decoration: none; color: #333;">
+            <a href="{{ route('adminProfile', Auth::user()->user_id) }}"
+                style="margin-right: 15px; text-decoration: none; color: #333;">
                 <i class="fa-solid fa-user" style="font-size: 24px;"></i>
             </a>
         @else

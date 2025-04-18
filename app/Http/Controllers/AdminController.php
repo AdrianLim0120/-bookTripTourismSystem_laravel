@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 use App\Models\Package;
 use Illuminate\Support\Facades\Gate;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class AdminController extends Controller
 {
@@ -18,6 +21,43 @@ class AdminController extends Controller
 
         return view('admin/home', ['packages' => $packages]);
     }
+
+    public function show($user_id)
+    {
+        $user = User::findOrFail($user_id);
+        return view('admin.profile', ['user' => $user]);
+    }
+
+    public function updateInfo(Request $request, $id)
+    {
+        $user = User::findOrFail($id);
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'contact_number' => 'required|min:10|max:15|numeric',
+
+        ]);
+
+        $user->update($validated);
+
+        return redirect()->route('admin')->with('success', 'Info updated successfully!');
+    }
+
+    public function updatePassword(Request $request, $id)
+    {
+        $request->validate([
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $user = auth()->user();
+        $user->update([
+            'password' => Hash::make($request->password),
+        ]);
+
+        return back()->with('success', 'Password changed successfully!');
+    }
+
 
     public function createAdmin()
     {
