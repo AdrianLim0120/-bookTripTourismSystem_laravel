@@ -45,10 +45,12 @@ Route::get('/contact', function () {
     return view('contactUs');
 })->name('contact');
 Route::post('/contact/submit', [ContactUsController::class, 'store'])->name('contact.submit');
+
 //profile route
-Route::get('/profile', function () {
-    return view('profile');
-})->name('profile');
+Route::middleware(['auth'])->group(function () {
+    Route::get('/profile', [UserController::class, 'profile'])
+         ->name('profile');
+});
 
 //hito
 Route::get('/admin/userInfo', [UserController::class, 'showAllUsers']);
