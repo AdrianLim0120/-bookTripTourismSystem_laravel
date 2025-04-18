@@ -51,6 +51,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/profile', [UserController::class, 'profile'])
         ->name('profile');
 });
+Route::get('account/profile/update/{id}', [UserController::class, 'showUpdateForm'])->name('account.profile.updateForm');
+Route::put('account/profile/update/{id}', [UserController::class, 'update'])->name('account.profile.update');
 
 //hito
 Route::get('/admin/userInfo', [UserController::class, 'showAllUsers']);

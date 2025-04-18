@@ -11,7 +11,7 @@
 <div style="padding:10px 50px; ">
     <div id="tab-profile" class="tab-panel">
         <h2>User Profile</h2>
-        
+        @include('account.updateForm')
         
     </div>
     <div id="tab-upcoming" class="tab-panel hidden">
