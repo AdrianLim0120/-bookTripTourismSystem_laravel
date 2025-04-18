@@ -58,7 +58,6 @@
 </div>
 
 <style>
-    /* Base styles */
     body {
         font-family: 'Arial', sans-serif;
         background-color: #f7f7f7;
@@ -99,7 +98,6 @@
         background-color: #5a6268;
     }
 
-    /* Form card styling */
     .form-card {
         background-color: white;
         border-radius: 15px;
@@ -113,7 +111,6 @@
         box-shadow: 0 8px 10px rgba(0, 0, 0, 0.15);
     }
 
-    /* Form grid layout */
     .form-grid {
         display: grid;
         gap: 30px;
@@ -126,7 +123,6 @@
         }
     }
 
-    /* Form elements */
     .form-group {
         margin-bottom: 20px;
     }
@@ -172,7 +168,6 @@
         border-color: #dc3545;
     }
 
-    /* Form actions */
     .form-actions {
         display: flex;
         gap: 15px;
@@ -212,7 +207,6 @@
         background-color: #5a6268;
     }
 
-    /* Responsive adjustments */
     @media (max-width: 768px) {
         .form-header {
             flex-direction: column;

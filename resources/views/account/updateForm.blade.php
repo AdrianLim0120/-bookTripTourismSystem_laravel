@@ -1,7 +1,6 @@
 <div class="form-container">
     <div class="form-header">
         <h1>Update User Profile</h1>
-
     </div>
 
     <div class="form-card">
@@ -9,6 +8,7 @@
             @csrf
             @method('PUT')
 
+        <div class="form-grid">
             <div class="form-group">
                 <label for="name">Full Name</label>
                 <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}"
@@ -23,6 +23,7 @@
                 <input type="tel" id="contact_number" name="contact_number" pattern="\d{10,15}"
                     value="{{ old('contact_number', $user->contact_number) }}"
                     class="@error('contact_number') is-invalid @enderror">
+                <span class="hint-text">Must be 10-15 digits</span>
                 @error('contact_number')
                     <div class="error-message">{{ $message }}</div>
                 @enderror
@@ -32,6 +33,7 @@
                 <label for="password">Password (min 8 characters)</label>
                 <input type="password" id="password" name="password" class="@error('password') is-invalid @enderror"
                     placeholder="Enter new password">
+                <span class="hint-text">Minimum 8 characters</span>
                 @error('password')
                     <div class="error-message">{{ $message }}</div>
                 @enderror
@@ -57,7 +59,7 @@
     }
 
     .form-container {
-        max-width: 800px;
+        max-width: 1000px;
         margin: 0 auto;
     }
 
@@ -71,6 +73,7 @@
     .form-header h1 {
         margin: 0;
         color: #2b2b2b;
+        font-size: 1.8rem;
     }
 
     .btn-back {
@@ -91,9 +94,27 @@
 
     .form-card {
         background-color: white;
-        border-radius: 8px;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         padding: 30px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .form-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .form-grid {
+        display: grid;
+        gap: 30px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 768px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
     }
 
     .form-group {
@@ -103,44 +124,42 @@
     .form-group label {
         display: block;
         margin-bottom: 8px;
-        font-weight: 500;
-        color: #495057;
+        font-weight: 600;
+        color: #333;
     }
 
     .form-group input[type="text"],
-    .form-group input[type="number"],
-    .form-group input[type="date"],
-    .form-group input[type="url"],
-    .form-group textarea {
+    .form-group input[type="tel"],
+    .form-group input[type="password"] {
         width: 100%;
-        padding: 10px 15px;
-        border: 1px solid #ced4da;
-        border-radius: 4px;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
         font-size: 1rem;
-        transition: border-color 0.3s, box-shadow 0.3s;
+        transition: all 0.3s;
     }
 
-    .form-group textarea {
-        min-height: 120px;
-        resize: vertical;
+    .form-group input:focus {
+        border-color: #00aaff;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(0, 170, 255, 0.2);
     }
 
-    .form-group input:focus,
-    .form-group textarea:focus {
-        border-color: #80bdff;
-        outline: 0;
-        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    .hint-text {
+        display: block;
+        margin-top: 5px;
+        font-size: 0.8rem;
+        color: #666;
     }
 
-    .image-preview {
-        margin-top: 15px;
+    .error-message {
+        color: #dc3545;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
     }
 
-    .preview-image {
-        max-width: 200px;
-        max-height: 150px;
-        border-radius: 4px;
-        border: 1px solid #eee;
+    .is-invalid {
+        border-color: #dc3545;
     }
 
     .form-actions {
@@ -154,21 +173,22 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 10px 20px;
-        border-radius: 4px;
+        padding: 12px 20px;
+        border-radius: 8px;
         font-size: 1rem;
+        font-weight: 500;
         cursor: pointer;
         transition: all 0.3s;
     }
 
     .btn-submit {
-        background-color: #28a745;
+        background-color: #00aaff;
         color: white;
         border: none;
     }
 
     .btn-submit:hover {
-        background-color: #218838;
+        background-color: #0077cc;
     }
 
     .btn-cancel {
