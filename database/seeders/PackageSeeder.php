@@ -48,7 +48,7 @@ class PackageSeeder extends Seeder
             'price' => 250.00,
             'date' => '2025-08-20',
             'is_active' => true,
-            'photo_path' => 'https://ik.imagekit.io/tvlk/xpe-asset/AyJ40ZAo1DOyPyKLZ9c3RGQHTP2oT4ZXW+QmPVVkFQiXFSv42UaHGzSmaSzQ8DO5QIbWPZuF+VkYVRk6gh-Vg4ECbfuQRQ4pHjWJ5Rmbtkk=/4153057642776/Sarawak-Cultural-Village-Half-Day-Tour-from-Kuching-84c43e6f-3910-4f71-965f-74f9f6ae8ee4.jpeg?_src=imagekit&tr=c-at_max,h-250,q-100,w-412',
+            'photo_path' => 'https://scv.com.my/wp-content/uploads/2018/09/home-banner.jpg',
         ]);
 
         Package::create([
