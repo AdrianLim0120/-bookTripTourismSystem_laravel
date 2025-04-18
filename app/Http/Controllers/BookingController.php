@@ -46,9 +46,18 @@ class BookingController extends Controller
         $packages = DB::table('packages')->whereIn('package_id', $packageIds)->get()->keyBy('package_id');
         $user = User::find($userId);
 
+        // if ($bookings->isEmpty()) {
+        //     return redirect()->route('home')->with('error', 'No bookings found for this user.');
+        // }
         if ($bookings->isEmpty()) {
-            return redirect()->route('home')->with('error', 'No bookings found for this user.');
+            return view('admin.booking', [
+                'user' => $user,
+                'bookings' => $bookings,
+                'packages' => $packages,
+                'noBookings' => true
+            ]);
         }
+
         return view('admin.booking', ['user' => $user, 'bookings' => $bookings, 'packages' => $packages]);
     }
 
