@@ -31,6 +31,15 @@
     </table>
 </div>
 
+@if (isset($noBookings) && $noBookings)
+    <script>
+        window.onload = function () {
+            alert("This user does not have any bookings.");
+        }
+    </script>
+@endif
+
+
 <style>
     .booking-table {
         width: 100%;

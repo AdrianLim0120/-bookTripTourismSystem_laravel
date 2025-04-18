@@ -15,8 +15,8 @@ class UserController extends Controller
             abort(403, 'Only admins can access this page.');
         }
 
-        // $data = User::all();
-        $data = User::paginate(5);
-        return view('/admin/userInfo', ['users' => $data]);
+        $data = User::where('is_admin', 0)->paginate(5); // Only non-admin users
+        return view('admin.userInfo', ['users' => $data]);
     }
+
 }

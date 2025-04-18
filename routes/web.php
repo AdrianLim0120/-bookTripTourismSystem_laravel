@@ -55,6 +55,9 @@ Route::middleware(['auth'])->group(function () {
 //hito
 Route::get('/admin/userInfo', [UserController::class, 'showAllUsers']);
 Route::get('/admin/booking/{userId}', [BookingController::class, 'showBooking']);
+Route::get('/admin/createAdmin', [AdminController::class, 'showAdminForm'])->name('admin.createAdminForm');
+Route::post('/admin/createAdmin', [AdminController::class, 'createAdmin'])->name('admin.createAdmin');
+
 
 // kh (for admin need to auth)
 Route::get('/admin/home', [AdminController::class, 'index'])
@@ -67,6 +70,13 @@ Route::get('admin/packages/update/{id}', [PackageController::class, 'showUpdateF
 Route::post('admin/packages/update/{id}', [PackageController::class, 'update'])->name('packages.update');
 Route::get('admin/packages/inactive/{id}', [PackageController::class, 'inactive'])->name('packages.inactive');
 Route::get('admin/packages/delete/{id}', [PackageController::class, 'destroy'])->name('packages.delete');
+// Route::get('admin/profile', function () {
+//     return view('profile');
+// })->name('adminProfile');
+Route::get('/admin/profile/{id}', [AdminController::class, 'show'])->name('adminProfile');
+Route::post('/admin/profile/updateInfo/{id}', [AdminController::class, 'updateInfo'])->name('admin.profile.updateInfo');
+Route::post('/admin/profile/updatePassword/{id}', [AdminController::class, 'updatePassword'])->name('admin.profile.updatePassword');
+
 
 //Login and Register routes
 Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
@@ -76,7 +86,6 @@ Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/register', [RegisterController::class, 'showRegister'])->name('register');
 Route::post('/register', [RegisterController::class, 'register']);
 
-Route::get('/admin/createAdmin', [AdminController::class, 'createAdmin'])->name('admin.createAdminForm');
 //admin homepage route
 // Route::get('/admin/home', function () {
 //     return view('admin/home');
