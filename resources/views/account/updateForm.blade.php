@@ -43,9 +43,6 @@
                     <button type="submit" class="btn-submit">
                         <i class="fas fa-save"></i> Update Profile
                     </button>
-                    <a href="{{ route('profile') }}" class="btn-cancel">
-                        <i class="fas fa-times"></i> Cancel
-                    </a>
                 </div>
             </div>
         </form>

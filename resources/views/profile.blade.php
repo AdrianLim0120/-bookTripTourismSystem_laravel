@@ -10,17 +10,14 @@
 
 <div style="padding:10px 50px; ">
     <div id="tab-profile" class="tab-panel">
-        <h2>User Profile</h2>
         @include('account.updateForm', ['user' => $user])
-        
+
     </div>
     <div id="tab-upcoming" class="tab-panel hidden">
-        <h2>Upcoming Bookings</h2>
-        @include('account.upcoming',['upcoming' => $upcoming])
+        @include('account.upcoming', ['upcoming' => $upcoming])
     </div>
     <div id="tab-past" class="tab-panel hidden">
-        <h2>Past Bookings</h2>
-        @include('account.past',['past' => $past])
+        @include('account.past', ['past' => $past])
     </div>
 </div>
 
@@ -37,13 +34,46 @@
 </script>
 
 <style>
+    .tabs-container {
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .tabs {
+        display: flex;
+        justify-content: space-evenly;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-bottom: 2px solid #e0e0e0;
+    }
+
+    .tab-btn {
+        background: transparent;
+        border: none;
+        padding: 0.75rem 1.25rem;
+        font-size: 1rem;
+        color: #555;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        transition: color 0.2s, border-color 0.2s;
+    }
+
+    .tab-btn:hover {
+        color: #222;
+    }
+
+    .tab-btn.active {
+        color: #007bff;
+        border-color: #007bff;
+    }
+
     .tab-panel.hidden {
         display: none;
     }
 
-    .tab-btn.active {
-        background-color: #007bff;
-        color: white;
+    .tab-content {
+        padding: 1rem 2rem;
     }
 
     li {
