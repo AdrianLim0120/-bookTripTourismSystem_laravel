@@ -5,7 +5,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Speak Up & Ask Away</title>
+    <title>Speak Up & Ask Away </title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -26,7 +26,12 @@
         h1 {
             text-align: center;
             color: #222;
-            margin-bottom: 30px;
+            margin-bottom: 10px;
+        }
+
+        p{
+            text-align: center;
+            margin-bottom: 20px;
         }
 
         label {
@@ -140,6 +145,7 @@
 <body>
     <div class="container">
         <h1>Speak Up & Ask Away</h1>
+        <p>Any feedback you provide will be kept anonymous.</p>
         @if(session('success'))
             <div
                 style="background-color: #d4edda; color: #155724; padding: 12px 20px; border: 1px solid #c3e6cb; border-radius: 6px; margin-bottom: 20px;">
