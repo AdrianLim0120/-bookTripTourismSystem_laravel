@@ -39,22 +39,21 @@ Route::post('/bookings', [PackageController::class, 'book'])
     ->name('bookings.store');
 
 
-
+//siao siao
 Route::get('/about', function () {
     return view('aboutUs');
 })->name('about');
-
 Route::get('/contact', function () {
     return view('contactUs');
 })->name('contact');
-
 //profile route
 Route::get('/profile', function () {
     return view('profile');
 })->name('profile');
 
-
+//hito
 Route::get('/admin/userInfo', [UserController::class, 'showAllUsers']);
+Route::get('/admin/booking/{userId}', [BookingController::class, 'showBooking']);
 
 // kh (for admin need to auth)
 Route::get('/admin/home', [AdminController::class, 'index'])
@@ -67,8 +66,6 @@ Route::get('admin/packages/update/{id}', [PackageController::class, 'showUpdateF
 Route::post('admin/packages/update/{id}', [PackageController::class, 'update'])->name('packages.update');
 Route::get('admin/packages/inactive/{id}', [PackageController::class, 'inactive'])->name('packages.inactive');
 Route::get('admin/packages/delete/{id}', [PackageController::class, 'destroy'])->name('packages.delete');
-
-Route::get('/booking/{userId}', [BookingController::class, 'showBooking']);
 
 //Login and Register routes
 Route::get('/login', [LoginController::class, 'showLogin'])->name('login');

@@ -22,7 +22,7 @@
                     <td>{{ $user->email }}</td>
                     <td>{{ $user->password }}</td>
                     <td>{{ $user->contact_number }}</td>
-                    <td><a href="/booking/{{ $user->user_id }}">View Booking</a></td>
+                    <td><a href="booking/{{ $user->user_id }}">View Booking</a></td>
                 </tr>
             @endforeach
         </tbody>

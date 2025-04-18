@@ -47,6 +47,6 @@ class BookingController extends Controller
         if ($bookings->isEmpty()) {
             return redirect()->route('home')->with('error', 'No bookings found for this user.');
         }
-        return view('booking', ['user' => $user, 'bookings' => $bookings, 'packages' => $packages]);
+        return view('admin.booking', ['user' => $user, 'bookings' => $bookings, 'packages' => $packages]);
     }
 }
