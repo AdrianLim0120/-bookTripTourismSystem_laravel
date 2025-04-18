@@ -23,13 +23,6 @@ class RegisterController extends Controller
 
     public function register(Request $request)
     {
-        // $request->validate([
-        //     'name' => 'required|string|max:255',
-        //     'email' => 'required|string|email|max:255|unique:users',
-        //     'contact_number' =>'required|min:10|max:15|numeric',
-        //     'password' => 'required|string|min:8|confirmed',
-        // ]);
-
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
