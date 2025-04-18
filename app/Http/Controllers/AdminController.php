@@ -20,11 +20,11 @@ class AdminController extends Controller
         return view('admin/home', ['packages' => $packages]);
     }
 
-    public function show($user_id)
-    {
-        $user = User::findOrFail($user_id);
-        return view('admin.profile.profile', ['user' => $user]);
-    }
+    // public function show($user_id)
+    // {
+    //     $user = User::findOrFail($user_id);
+    //     return view('admin.profile.profile', ['user' => $user]);
+    // }
 
     public function showUpdateForm($id)
     {
@@ -56,19 +56,19 @@ class AdminController extends Controller
         return redirect()->route('admin')->with('success', 'Profile updated successfully');
     }
 
-    public function updatePassword(Request $request, $id)
-    {
-        $request->validate([
-            'password' => 'required|string|min:8|confirmed',
-        ]);
+    // public function updatePassword(Request $request, $id)
+    // {
+    //     $request->validate([
+    //         'password' => 'required|string|min:8|confirmed',
+    //     ]);
 
-        $user = auth()->user();
-        $user->update([
-            'password' => Hash::make($request->password),
-        ]);
+    //     $user = auth()->user();
+    //     $user->update([
+    //         'password' => Hash::make($request->password),
+    //     ]);
 
-        return back()->with('success', 'Password changed successfully!');
-    }
+    //     return back()->with('success', 'Password changed successfully!');
+    // }
 
 
     public function showAdminForm()
