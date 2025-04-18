@@ -9,6 +9,7 @@ use App\Http\Controllers\PackageController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\ContactUsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -46,6 +47,7 @@ Route::get('/about', function () {
 Route::get('/contact', function () {
     return view('contactUs');
 })->name('contact');
+Route::post('/contact/submit', [ContactUsController::class, 'store'])->name('contact.submit');
 //profile route
 Route::get('/profile', function () {
     return view('profile');
