@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <title>Login</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
         * {
             box-sizing: border-box;
@@ -89,6 +89,7 @@
             margin-top: 5px;
         }
     </style>
+    
 </head>
 
 <body>
@@ -118,3 +119,18 @@
 </body>
 
 </html>
+
+
+@php
+    $noLogin = session('noLogin');
+@endphp
+
+@isset($noLogin)
+    <script>
+        Swal.fire({
+            icon:  @json($noLogin['type']),   // success / error
+            title: @json($noLogin['message']),
+            confirmButtonColor: '#3085d6'
+        });
+    </script>
+@endisset

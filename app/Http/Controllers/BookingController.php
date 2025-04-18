@@ -65,7 +65,10 @@ class BookingController extends Controller
     {
 
         if (!Auth::check()) {
-            return redirect()->route('login')->with('error', 'Please login to make a booking.');
+            return redirect()->route('login')->with('noLogin', [
+                'type'    => 'error',
+                'message' => 'Please login to book a package.'
+            ]);
         }
 
         $data = $request->validate([
