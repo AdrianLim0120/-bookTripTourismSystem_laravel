@@ -48,8 +48,8 @@
                             <i class="fas fa-trash"></i> Delete
                         </button>
                     </form>
-                    <form action="{{ route('packages.inactive', $package->package_id) }}" method="get" class="action-form">
-                        <button type="submit" class="btn-action inactive">
+                    <form action="{{ route('packages.inactive', $package->package_id) }}" method="get" class="action-form inactive-form">
+                        <button type="button" class="btn-action inactive-btn">
                             <i class="fas fa-toggle-off"></i> Inactive
                         </button>
                     </form>
@@ -247,7 +247,7 @@
         cursor: pointer;
     }
 
-    .inactive {
+    .inactive-btn {
         background-color: #6c757d;
         color: white;
         border: none;
@@ -293,3 +293,53 @@
         }
     }
 </style>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.querySelectorAll('.inactive-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const form = btn.closest('form');
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'This will mark the package as inactive.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor:  '#d33',
+                confirmButtonText: 'Yes, inactive it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+            });
+        });
+    });
+</script>
+
+@php
+    $deleteAlert = session('deleteAlert');
+@endphp
+
+@if(isset($deleteAlert))
+    <script>
+        Swal.fire({
+            icon:  @json($deleteAlert['type']),
+            title: @json($deleteAlert['message']),
+            confirmButtonColor: '#3085d6'
+        });
+    </script>
+@endif
+
+@php
+    $inactiveAlert = session('inactiveAlert');
+@endphp
+
+@isset($inactiveAlert)
+    <script>
+        Swal.fire({
+            icon:  @json($inactiveAlert['type']),   // success / error
+            title: @json($inactiveAlert['message']),
+            confirmButtonColor: '#3085d6'
+        });
+    </script>
+@endisset

@@ -82,7 +82,10 @@ class PackageController extends Controller
         // Update only the is_active column to 0
         Package::findOrFail($id)->update(['is_active' => 0]);
 
-        return redirect()->route('admin')->with('success', 'Package marked as inactive!');
+        return redirect()->route('admin')->with('inactiveAlert', [
+            'type'    => 'success',
+            'message' => 'Package marked as inactive!'
+        ]);
     }
 
     function destroy($id)
@@ -99,13 +102,21 @@ class PackageController extends Controller
         $bookingCount = $package->bookings()->count();
 
         if ($bookingCount > 0) {
-            return redirect()->route('admin')
-                ->with('error', "Cannot delete package - it has $bookingCount booking(s)!");
+            return redirect()
+                ->route('admin')
+                ->with('deleteAlert', [
+                    'type'    => 'error',
+                    'message' => "Cannot delete package - it has {$bookingCount} booking(s)!"
+                ]);
         }
 
         $package->delete();
 
-        return redirect()->route('admin')
-            ->with('success', 'Package deleted successfully!');
+        return redirect()
+            ->route('admin')
+            ->with('deleteAlert', [
+                'type'    => 'success',
+                'message' => 'Package deleted successfully!'
+            ]);
     }
 }
