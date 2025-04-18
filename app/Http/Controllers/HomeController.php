@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Package;  
+use App\Models\Package;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
@@ -23,30 +24,30 @@ class HomeController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    
-    function index()
+
+    public function index()
     {
-        if (Gate::denies('access-user')) {
-            abort(403, 'Only users can access this page.');
+        if (Auth::check() && Auth::user()->is_admin) {
+            return redirect('/admin/home')->with('error', 'Admins are not allowed to access this page.');
         }
 
         $packages = Package::active()->get();
         return view('home', compact('packages'));
+
     }
-    
     public function search(Request $request)
     {
         if (Gate::denies('access-user')) {
             abort(403, 'Only users can access this page.');
-        } 
+        }
         $term = $request->input('query', '');
-    
+
         $packages = Package::active()
             ->when($term, function ($q) use ($term) {
                 $q->search($term);     // now both scopes exist
             })
             ->get();
-    
+
         return view('segment.package_grid', compact('packages'))->render();
     }
 }
