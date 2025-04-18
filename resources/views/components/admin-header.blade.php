@@ -11,7 +11,8 @@
     }
 </style>
 
-<header style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background-color:rgb(194, 194, 194); margin:0;">
+<header
+    style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background-color:rgb(194, 194, 194); margin:0;">
     <div class="header-left">
         <a href="{{ url('/admin/home') }}">
             <img src="{{ asset('images/logo.png') }}" alt="BookTrip Logo" style="height: 80px;">
@@ -27,18 +28,20 @@
                     </a>
                 </li>
                 <li style="margin-right: 15px;">
-                    <a href="{{ url('admin/userInfo') }}" class="nav-link {{ Request::is('admin/userInfo') ? 'active' : '' }}">
+                    <a href="{{ url('admin/userInfo') }}"
+                        class="nav-link {{ Request::is('admin/userInfo') ? 'active' : '' }}">
                         User Info
                     </a>
                 </li>
                 <li style="margin-right: 30px;">
-                    <a href="{{ url('admin/addAdmin') }}" class="nav-link {{ Request::is('admin/addAdmin') ? 'active' : '' }}">
-                        Add Admin 
+                    <a href="{{ url('admin/addAdmin') }}"
+                        class="nav-link {{ Request::is('admin/addAdmin') ? 'active' : '' }}">
+                        Add Admin
                     </a>
                 </li>
             </ul>
         </nav>
-        
+
         <!-- Human Icon -->
         @if (Auth::check())
             <a href="{{ route('profile') }}" style="margin-right: 15px; text-decoration: none; color: #333;">
