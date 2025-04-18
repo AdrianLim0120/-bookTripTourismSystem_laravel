@@ -28,7 +28,7 @@ class UserController extends Controller
         $user = Auth::user();
 
         // load upcoming bookings for this user
-        $bookings = Booking::leftJoin('packages', 'packages.package_id', '=', 'bookings.package_id')
+        $upcoming = Booking::leftJoin('packages', 'packages.package_id', '=', 'bookings.package_id')
             ->where('bookings.user_id', $user->user_id)
             ->where('packages.date',    '>', now())
             ->orderBy('packages.date',  'asc')
@@ -39,8 +39,19 @@ class UserController extends Controller
             ])
             ->paginate(5);
 
+        $past = Booking::leftJoin('packages', 'packages.package_id', '=', 'bookings.package_id')
+            ->where('bookings.user_id', $user->user_id)
+            ->where('packages.date',    '<=', now())
+            ->orderBy('packages.date',  'asc')
+            ->select([
+                'bookings.*',
+                'packages.date as package_date',
+                'packages.package_name as package_name',
+            ])
+            ->paginate(5);
+
         // pass BOTH user and bookings into the profile view
-        return view('profile', compact('user', 'bookings'));
+        return view('profile', compact('user', 'upcoming','past'));
     }
 
 

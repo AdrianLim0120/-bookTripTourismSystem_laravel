@@ -16,11 +16,11 @@
     </div>
     <div id="tab-upcoming" class="tab-panel hidden">
         <h2>Upcoming Bookings</h2>
-        @include('account.upcoming',['bookings' => $bookings])
+        @include('account.upcoming',['upcoming' => $upcoming])
     </div>
     <div id="tab-past" class="tab-panel hidden">
         <h2>Past Bookings</h2>
-        <p>Past bookings content goes here...</p>a
+        @include('account.past',['past' => $past])
     </div>
 </div>
 

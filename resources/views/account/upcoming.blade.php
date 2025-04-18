@@ -1,7 +1,7 @@
 <div>
     <h1>Upcoming Bookings</h1>
 
-    @if ($bookings->isEmpty())
+    @if ($upcoming->isEmpty())
         <p>No upcoming bookings.</p>
     @else
         <table class="user-upcoming">
@@ -15,7 +15,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($bookings as $booking)
+                @foreach ($upcoming as $booking)
                     <tr>
                         <td>{{ date('d M Y', strtotime($booking->package_date)) }}</td>
                         <td>{{ $booking->package_name }}</td>
@@ -33,7 +33,7 @@
         </table>
 
         <div class="pagination">
-            {{ $bookings->links() }}
+            {{ $upcoming->links() }}
         </div>
     @endif
 </div>
