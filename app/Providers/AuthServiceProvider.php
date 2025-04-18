@@ -25,6 +25,12 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        Gate::define('access-admin', function ($user) {
+            return $user->is_admin == 1;
+        });
+
+        Gate::define('access-user', function ($user) {
+            return $user->is_admin == 0;
+        });
     }
 }
