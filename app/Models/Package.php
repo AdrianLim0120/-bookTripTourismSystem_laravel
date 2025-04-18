@@ -43,7 +43,8 @@ class Package extends Model
     //home controller index
     public function scopeActive($query)
     {
-        return $query->where('is_active', 1);
+        return $query->where('is_active', 1 )
+        ->where('date', '>=', now());
     }
 
     //home controller search ajax
