@@ -9,17 +9,18 @@
         border-radius: 5%;
     }
 
-    .left, .right {
+    .left,
+    .right {
         padding: 10px;
     }
 
     .left {
-        float:left;
+        float: left;
         width: 30%;
     }
 
     .right {
-        float:right;
+        float: right;
         width: 60%;
     }
 
@@ -34,7 +35,8 @@
     }
 
     button {
-        background-color: #4CAF50; /* Green */
+        background-color: #4CAF50;
+        /* Green */
         border: none;
         color: white;
         padding: 10px 20px;
@@ -53,12 +55,12 @@
         const price = parseFloat(@json($package->price));
 
         // 2. grab the elements (they exist now)
-        const qtyInput  = document.getElementById('qtyInput');
+        const qtyInput = document.getElementById('qtyInput');
         const totalText = document.getElementById('totalAmount');
 
         // 3. helper to refresh the total
         function updateTotal() {
-            const qty   = parseInt(qtyInput.value, 10) || 0;
+            const qty = parseInt(qtyInput.value, 10) || 0;
             const total = (price * qty).toFixed(2);
             totalText.innerHTML = `Total&nbsp;Amount&nbsp;:&nbsp;RM&nbsp;${total}`;
         }
@@ -79,8 +81,7 @@
             flex flex-col lg:flex-row lg:gap-10" style="padding: 20px;">
 
     <div class="left">
-        <img src="{{ asset($package->photo_path) }}" 
-              class="w-full object-cover rounded-xl shadow-md">
+        <img src="{{ asset($package->photo_path) }}" class="w-full object-cover rounded-xl shadow-md">
     </div>
 
     <div class="right">
@@ -94,21 +95,20 @@
 
         <p>{{ $package->description }}</p>
 
-        <h2>Date:  {{date('M d, Y', strtotime($package->date))}}</h2>
+        <h2>Date: {{date('M d, Y', strtotime($package->date))}}</h2>
 
         <h2>Price: RM {{ number_format($package->price, 2) }}</h2>
 
-        <form action="{{ route('bookings.store') }}" method="POST"
-            class="flex flex-col sm:flex-row sm:items-end gap-4">
+        <form action="{{ route('bookings.store') }}" method="POST" class="flex flex-col sm:flex-row sm:items-end gap-4">
             @csrf
-            <input type="hidden" name="package_id" value="{{ $package->id }}">
+            <input type="hidden" name="package_id" value="{{ $package->package_id }}">
 
-            <div style="display:flex; margin-top: 40px;" >
+            <div style="display:flex; margin-top: 40px;">
                 <h2>Quantity: </h2>
                 <input id="qtyInput" type="number" name="quantity" min="1" max="99" value="1">
             </div>
             <div>
-                <h2 id="totalAmount" style="display:flex; margin-top: 0px;">
+                <h2 id="totalAmount" name="totalAmount" style="display:flex; margin-top: 0px;">
                     Total Amount&nbsp;:&nbsp;RM&nbsp;{{ number_format($package->price, 2) }}
                 </h2>
             </div>
@@ -116,6 +116,5 @@
                 Book Now !
             </button>
         </form>
-
     </div>
 </div>

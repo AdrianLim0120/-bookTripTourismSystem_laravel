@@ -3,5 +3,6 @@
 <h1>Hi, {{ Auth::user()->user_id }}!</h1>
 <p>Welcome to your profile</p>
 @php
+
     dd(auth()->user()->is_admin);
 @endphp
