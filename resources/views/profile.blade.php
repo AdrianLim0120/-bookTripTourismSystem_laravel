@@ -11,12 +11,12 @@
 <div style="padding:10px 50px; ">
     <div id="tab-profile" class="tab-panel">
         <h2>User Profile</h2>
-        @include('account.updateForm')
+        @include('account.updateForm', ['user' => $user])
         
     </div>
     <div id="tab-upcoming" class="tab-panel hidden">
         <h2>Upcoming Bookings</h2>
-        <p>Upcoming bookings content goes here...</p>
+        @include('account.upcoming',['bookings' => $bookings])
     </div>
     <div id="tab-past" class="tab-panel hidden">
         <h2>Past Bookings</h2>

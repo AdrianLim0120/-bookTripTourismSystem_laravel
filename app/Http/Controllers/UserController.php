@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 use App\Models\User;
+use App\Models\Booking;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 use Illuminate\Http\Request;
 
@@ -20,11 +22,27 @@ class UserController extends Controller
         return view('admin.userInfo', ['users' => $data]);
     }
 
-    function profile()
+    public function profile()
     {
-        $user = auth()->user();
-        return view('profile', compact('user'));
+        // get the logged-in user
+        $user = Auth::user();
+
+        // load upcoming bookings for this user
+        $bookings = Booking::leftJoin('packages', 'packages.package_id', '=', 'bookings.package_id')
+            ->where('bookings.user_id', $user->user_id)
+            ->where('packages.date',    '>', now())
+            ->orderBy('packages.date',  'asc')
+            ->select([
+                'bookings.*',
+                'packages.date as package_date',
+                'packages.package_name as package_name',
+            ])
+            ->paginate(5);
+
+        // pass BOTH user and bookings into the profile view
+        return view('profile', compact('user', 'bookings'));
     }
+
 
     public function showUpdateForm($id)
     {

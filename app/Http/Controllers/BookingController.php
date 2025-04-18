@@ -108,5 +108,21 @@ class BookingController extends Controller
         }
     }
 
+    function showUpcomingBookings()
+    {
+        $bookings = Booking::leftJoin('packages', 'packages.package_id', '=', 'bookings.package_id')
+                ->where('bookings.user_id', Auth::id())
+                ->where('packages.date', '>', now())
+                ->orderBy('packages.date', 'asc')
+                ->select(
+                    'bookings.*',
+                    'packages.date as package_date',
+                    'packages.name as package_name' 
+                )
+                ->paginate(5);
+
+            return view('account.upcoming', compact('bookings'));
+    }
+
 
 }
