@@ -64,6 +64,10 @@ class BookingController extends Controller
     public function store(Request $request)
     {
 
+        if (!Auth::check()) {
+            return redirect()->route('login')->with('error', 'Please login to make a booking.');
+        }
+
         $data = $request->validate([
             'package_id' => 'required|exists:packages,package_id',
             'quantity' => 'required|integer|min:1|max:99',
