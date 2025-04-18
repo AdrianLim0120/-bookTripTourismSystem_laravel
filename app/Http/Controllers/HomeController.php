@@ -37,9 +37,10 @@ class HomeController extends Controller
     }
     public function search(Request $request)
     {
-        if (Gate::denies('access-user')) {
-            abort(403, 'Only users can access this page.');
+        if (Auth::check() && Auth::user()->is_admin) {
+            abort(403, 'Admins are not allowed to access this page.');
         }
+
         $term = $request->input('query', '');
 
         $packages = Package::active()
