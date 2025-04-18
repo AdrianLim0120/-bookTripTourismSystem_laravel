@@ -17,7 +17,7 @@ class PackageController extends Controller
             return redirect()->route('home')->with('error', 'Package not found.');
         }
 
-        return view('admin.packages.show', compact('package'));
+        return view('packages.show', compact('package'));
     }
 
     public function showCreateForm()
@@ -108,6 +108,4 @@ class PackageController extends Controller
         return redirect()->route('admin')
             ->with('success', 'Package deleted successfully!');
     }
-
-
 }
