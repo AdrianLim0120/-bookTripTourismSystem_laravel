@@ -1,3 +1,4 @@
+<x-user-header />
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <script>
@@ -34,6 +35,7 @@
     body {
         font-family: 'Arial', sans-serif;
         background-color: #f7f7f7;
+        margin: 0% ;
     }
 
     h1,
@@ -94,7 +96,7 @@
     #packageGrid a:hover,
     #packageGrid a:focus {
         text-decoration: none;
-        color: inherit;     
+        color: inherit;
     }
 
 
@@ -138,39 +140,43 @@
         background-color: #0077cc;
     }
 </style>
+<html lang="en">
 
-<x-user-header />
-<h1>Welcome to BookTrip.com</h1>
+<body>
+    <h1>Welcome to BookTrip.com</h1>
 
-<p>BookTrip.com is your one-stop solution for all your travel needs. Whether you're looking for flights, hotels, or
-    vacation packages, we've got you covered.</p>
+    <p>BookTrip.com is your one-stop solution for all your travel needs. Whether you're looking for flights, hotels, or
+        vacation packages, we've got you covered.</p>
 
-<div class="search-container" style="text-align: center; margin-bottom: 20px;">
-    <input type="text" id="searchInput" class="search-input" placeholder="Search for packages..."
-        style="padding: 10px; width: 300px; border-radius: 5px; border: 1px solid #ccc;">
-</div>
+    <div class="search-container" style="text-align: center; margin-bottom: 20px;">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search for packages..."
+            style="padding: 10px; width: 300px; border-radius: 5px; border: 1px solid #ccc;">
+    </div>
 
-<section id="packageGrid" class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-    style="margin:20px; padding:20px;">
-    @forelse ($packages as $package)
-        <a href="{{ route('packages.show', $package->package_id) }}"
-            class="rounded-2xl shadow-lg bg-white hover:shadow-xl transition p-4 flex flex-col"
-            data-package-id="{{ $package->package_id }}">
-            <img src="{{ asset($package->photo_path) }}" class="w-full h-56 object-cover rounded-xl mb-4">
-            <h1 class="text-lg font-semibold mb-2">{{ $package->package_name }}</h1>
+    <section id="packageGrid" class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        style="margin:20px; padding:20px;">
+        @forelse ($packages as $package)
+            <a href="{{ route('packages.show', $package->package_id) }}"
+                class="rounded-2xl shadow-lg bg-white hover:shadow-xl transition p-4 flex flex-col"
+                data-package-id="{{ $package->package_id }}">
+                <img src="{{ asset($package->photo_path) }}" class="w-full h-56 object-cover rounded-xl mb-4">
+                <h1 class="text-lg font-semibold mb-2">{{ $package->package_name }}</h1>
 
-            <div class="mt-auto pt-4 flex items-center justify-between">
-                <span class="text-sm text-gray-600">
-                    {{ date('M d, Y', strtotime($package->date)) }} <!-- Format date as desired -->
-                </span>
-                <span class="text-primary font-bold">
-                    RM {{ number_format($package->price, 2) }}
-                </span>
-            </div>
-        </a>
-    @empty
-        <p class="col-span-full text-center text-gray-500">
-            No active packages for now...... Please check back soon!
-        </p>
-    @endforelse
-</section>
+                <div class="mt-auto pt-4 flex items-center justify-between">
+                    <span class="text-sm text-gray-600">
+                        {{ date('M d, Y', strtotime($package->date)) }} <!-- Format date as desired -->
+                    </span>
+                    <span class="text-primary font-bold">
+                        RM {{ number_format($package->price, 2) }}
+                    </span>
+                </div>
+            </a>
+        @empty
+            <p class="col-span-full text-center text-gray-500">
+                No active packages for now...... Please check back soon!
+            </p>
+        @endforelse
+    </section>
+</body>
+
+</html>
