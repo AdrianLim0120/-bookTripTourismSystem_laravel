@@ -47,8 +47,34 @@
         border-radius: 5%;
     }
 </style>
-<x-user-header />
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. raw numeric value (no formatting, so JS can multiply)
+        const price = parseFloat(@json($package->price));
 
+        // 2. grab the elements (they exist now)
+        const qtyInput  = document.getElementById('qtyInput');
+        const totalText = document.getElementById('totalAmount');
+
+        // 3. helper to refresh the total
+        function updateTotal() {
+            const qty   = parseInt(qtyInput.value, 10) || 0;
+            const total = (price * qty).toFixed(2);
+            totalText.innerHTML = `Total&nbsp;Amount&nbsp;:&nbsp;RM&nbsp;${total}`;
+        }
+
+        // 4. initialise + keep updating
+        updateTotal();
+        qtyInput.addEventListener('input', updateTotal);
+    });
+
+    function promptLogin() {
+        if (confirm('You are not logged in. You will be redirected to the login page.')) {
+            window.location.href = '{{ route('login') }}';
+        }
+    }
+</script>
+<x-user-header />
 <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg mt-10 p-6
             flex flex-col lg:flex-row lg:gap-10" style="padding: 20px;">
 
@@ -68,27 +94,28 @@
 
         <p>{{ $package->description }}</p>
 
-        <h2>{{date('M d, Y', strtotime($package->date))}}</h2>
+        <h2>Date:  {{date('M d, Y', strtotime($package->date))}}</h2>
 
-        <h2> RM {{ number_format($package->price, 2) }}</h2>
+        <h2>Price: RM {{ number_format($package->price, 2) }}</h2>
 
         <form action="{{ route('bookings.store') }}" method="POST"
-              class="flex flex-col sm:flex-row sm:items-end gap-4">
+            class="flex flex-col sm:flex-row sm:items-end gap-4">
             @csrf
             <input type="hidden" name="package_id" value="{{ $package->id }}">
 
-            <div style="display:flex; margin-top: 80px;" >
+            <div style="display:flex; margin-top: 40px;" >
                 <h2>Quantity: </h2>
-                    <input  type="number"
-                            name="quantity"
-                            min="1" max="99"
-                            value="1"
-                            >
+                <input id="qtyInput" type="number" name="quantity" min="1" max="99" value="1">
             </div>
-
+            <div>
+                <h2 id="totalAmount" style="display:flex; margin-top: 0px;">
+                    Total Amount&nbsp;:&nbsp;RM&nbsp;{{ number_format($package->price, 2) }}
+                </h2>
+            </div>
             <button type="submit">
                 Book Now !
             </button>
         </form>
+
     </div>
 </div>

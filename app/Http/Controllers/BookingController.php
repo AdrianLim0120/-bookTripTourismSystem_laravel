@@ -7,6 +7,8 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use App\Models\Package;
 use Illuminate\Support\Facades\Gate;
+use App\Models\Booking;
+use Illuminate\Support\Facades\Auth;
 
 class BookingController extends Controller
 {
@@ -48,5 +50,30 @@ class BookingController extends Controller
             return redirect()->route('home')->with('error', 'No bookings found for this user.');
         }
         return view('admin.booking', ['user' => $user, 'bookings' => $bookings, 'packages' => $packages]);
+    }
+
+    public function store (Request $request)
+    {
+        // 1. validate incoming data
+        $data = $request->validate([
+            'package_id' => 'required|exists:packages,id',
+            'quantity'   => 'required|integer|min:1|max:99',
+        ]);
+
+        // 2. look up price
+        $package = Package::findOrFail($data['package_id']);
+
+        // 3. create booking
+        Booking::create([
+            'user_id'      => Auth::user()->user_id,
+            'package_id'   => $package->id,
+            'quantity'     => $data['quantity'],
+            'total_amount' => $package->price * $data['quantity'],
+            'created_date' => now(),
+        ]);
+
+        // 4. success → go home with flash message
+        return redirect()->route('home')
+                         ->with('success', 'Booking successful!');
     }
 }
