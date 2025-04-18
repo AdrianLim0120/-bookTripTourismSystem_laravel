@@ -6,11 +6,16 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use App\Models\Package;
+use Illuminate\Support\Facades\Gate;
 
 class BookingController extends Controller
 {
     public function showPackageBookings($package_id)
     {
+        if (Gate::denies('access-admin')) {
+            abort(403, 'Only admins can access this page.');
+        }
+
         // Find the package
         $package = Package::findOrFail($package_id);
 
@@ -27,6 +32,11 @@ class BookingController extends Controller
 
     function showBooking($userId)
     {
+
+        if (Gate::denies('access-admin')) {
+            abort(403, 'Only admins can access this page.');
+        }
+
         $bookings = DB::table('bookings')->where('user_id', $userId)->get();
         // $packageId = $bookings->get('package_id');
         // $packages = Packages::where('package_id', $packageId)->get();
