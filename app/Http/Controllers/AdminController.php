@@ -25,19 +25,31 @@ class AdminController extends Controller
     public function show($user_id)
     {
         $user = User::findOrFail($user_id);
-        return view('admin.profile', ['user' => $user]);
+        return view('admin.profile.profile', ['user' => $user]);
+    }
+
+    public function showUpdateForm($id)
+    {
+        // if (Gate::denies('access-admin')) {
+        //     abort(403, 'Only admins can access this page.');
+        // }
+        $user = User::findOrFail($id);
+        return view('admin.profile.updateInfoForm', compact('user'));
     }
 
     public function updateInfo(Request $request, $id)
     {
+        \Log::debug('Request data:', $request->all());
         $user = User::findOrFail($id);
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
             'contact_number' => 'required|min:10|max:15|numeric',
 
         ]);
+        $validated['email'] = $user->email;
+        $validated['is_admin'] = $user->is_admin;
+        $validated['password'] = $user->password;
 
         $user->update($validated);
 

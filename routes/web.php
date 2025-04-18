@@ -49,7 +49,7 @@ Route::post('/contact/submit', [ContactUsController::class, 'store'])->name('con
 //profile route
 Route::middleware(['auth'])->group(function () {
     Route::get('/profile', [UserController::class, 'profile'])
-         ->name('profile');
+        ->name('profile');
 });
 
 //hito
@@ -73,9 +73,10 @@ Route::get('admin/packages/delete/{id}', [PackageController::class, 'destroy'])-
 // Route::get('admin/profile', function () {
 //     return view('profile');
 // })->name('adminProfile');
-Route::get('/admin/profile/{id}', [AdminController::class, 'show'])->name('adminProfile');
+Route::get('/admin/profile/{id}', [AdminController::class, 'show'])->name('admin.profile.profile');
+Route::get('/admin/profile/updateInfo/{id}', [AdminController::class, 'showUpdateForm'])->name('admin.profile.updateInfoForm');
 Route::post('/admin/profile/updateInfo/{id}', [AdminController::class, 'updateInfo'])->name('admin.profile.updateInfo');
-Route::post('/admin/profile/updatePassword/{id}', [AdminController::class, 'updatePassword'])->name('admin.profile.updatePassword');
+// Route::post('/admin/profile/updatePassword/{id}', [AdminController::class, 'updatePassword'])->name('admin.profile.updatePassword');
 
 
 //Login and Register routes
