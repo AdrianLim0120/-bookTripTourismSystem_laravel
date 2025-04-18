@@ -11,6 +11,9 @@ class PackageController extends Controller
 
     public function show($id)
     {
+        if (Gate::denies('access-user')) {
+            abort(403, 'Only users can access this page.');
+        }
         $package = Package::findById($id); // Use the scope to find the package by ID
 
         if (!$package) {
