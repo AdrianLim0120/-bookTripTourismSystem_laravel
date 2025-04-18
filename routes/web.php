@@ -77,6 +77,7 @@ Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/register', [RegisterController::class, 'showRegister'])->name('register');
 Route::post('/register', [RegisterController::class, 'register']);
 
+Route::get('/admin/createAdmin', [AdminController::class, 'createAdmin'])->name('admin.createAdminForm');
 //admin homepage route
 // Route::get('/admin/home', function () {
 //     return view('admin/home');
