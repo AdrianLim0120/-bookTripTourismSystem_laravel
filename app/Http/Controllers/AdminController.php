@@ -59,7 +59,7 @@ class AdminController extends Controller
     }
 
 
-    public function createAdmin()
+    public function showAdminForm()
     {
         return view('admin.createAdminForm');
     }
