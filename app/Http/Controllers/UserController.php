@@ -28,10 +28,8 @@ class UserController extends Controller
             abort(403, 'Only users can access this page.');
         }
 
-        // get the logged-in user
         $user = Auth::user();
 
-        // load upcoming bookings for this user
         $upcoming = Booking::leftJoin('packages', 'packages.package_id', '=', 'bookings.package_id')
             ->where('bookings.user_id', $user->user_id)
             ->where('packages.date',    '>', now())
@@ -54,7 +52,6 @@ class UserController extends Controller
             ])
             ->paginate(25);
 
-        // pass BOTH user and bookings into the profile view
         return view('profile', compact('user', 'upcoming','past'));
     }
 
@@ -70,7 +67,6 @@ class UserController extends Controller
 
     public function update(Request $request, $id)
     {
-
         $user = User::findOrFail($id);
 
         $data = $request->validate([

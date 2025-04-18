@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
-use Illuminate\Support\Facades\DB;
 use App\Models\Package;
 use Illuminate\Support\Facades\Gate;
 use App\Models\Booking;
@@ -32,7 +31,6 @@ class BookingController extends Controller
         ]);
     }
 
-
     function showBooking($userId)
     {
         if (Gate::denies('access-admin')) {
@@ -58,7 +56,6 @@ class BookingController extends Controller
             'bookings' => $bookings
         ]);
     }
-
 
     public function store(Request $request)
     {
@@ -129,6 +126,4 @@ class BookingController extends Controller
 
         return view('account.upcoming', compact('bookings'));
     }
-
-
 }

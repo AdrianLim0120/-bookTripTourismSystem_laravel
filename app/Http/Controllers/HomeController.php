@@ -44,8 +44,8 @@ class HomeController extends Controller
         $term = $request->input('query', '');
 
         $packages = Package::active()
-            ->when($term, function ($q) use ($term) {
-                $q->search($term);     // now both scopes exist
+            ->when($term, function ($query) use ($term) {
+                $query->search($term);    
             })
             ->get();
 
