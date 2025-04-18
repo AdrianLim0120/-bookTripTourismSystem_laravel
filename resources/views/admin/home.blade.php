@@ -30,7 +30,14 @@
                 <h3>{{ $package->package_name }}</h3>
                 <p class="package-id">ID: {{ $package->package_id }}</p>
                 <p class="package-description">{{ Str::limit($package->description, 80) }}</p>
-
+                <p class="package-is_active">
+                    Status:
+                    @if($package->is_active == 1)
+                        <span class="status-active">Active</span>
+                    @else
+                        <span class="status-inactive">Inactive</span>
+                    @endif
+                </p>
                 <div class="package-meta">
                     <span class="price">RM {{ number_format($package->price, 2) }}</span>
                     <span class="bookings">{{ $package->bookings_count ?? count($package->bookings) }} Bookings</span>
@@ -48,7 +55,8 @@
                             <i class="fas fa-trash"></i> Delete
                         </button>
                     </form>
-                    <form action="{{ route('packages.inactive', $package->package_id) }}" method="get" class="action-form inactive-form">
+                    <form action="{{ route('packages.inactive', $package->package_id) }}" method="get"
+                        class="action-form inactive-form">
                         <button type="button" class="btn-action inactive-btn">
                             <i class="fas fa-toggle-off"></i> Inactive
                         </button>
@@ -196,6 +204,12 @@
         margin: 0 0 15px 0;
     }
 
+    .package-is_active {
+        font-size: 0.875rem;
+        color: #333;
+        margin: 0 0 15px 0;
+    }
+
     .package-meta {
         display: flex;
         justify-content: space-between;
@@ -305,7 +319,7 @@
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
-                cancelButtonColor:  '#d33',
+                cancelButtonColor: '#d33',
                 confirmButtonText: 'Yes, inactive it!'
             }).then((result) => {
                 if (result.isConfirmed) {
@@ -323,7 +337,7 @@
 @if(isset($deleteAlert))
     <script>
         Swal.fire({
-            icon:  @json($deleteAlert['type']),
+            icon: @json($deleteAlert['type']),
             title: @json($deleteAlert['message']),
             confirmButtonColor: '#3085d6'
         });
@@ -337,7 +351,7 @@
 @isset($inactiveAlert)
     <script>
         Swal.fire({
-            icon:  @json($inactiveAlert['type']),   // success / error
+            icon: @json($inactiveAlert['type']),   // success / error
             title: @json($inactiveAlert['message']),
             confirmButtonColor: '#3085d6'
         });
