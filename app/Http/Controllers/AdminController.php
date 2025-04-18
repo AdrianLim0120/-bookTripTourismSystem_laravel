@@ -9,8 +9,6 @@ use Illuminate\Support\Facades\Hash;
 
 class AdminController extends Controller
 {
-    //
-
     public function index()
     {
         if (Gate::denies('access-admin')) {
@@ -39,7 +37,6 @@ class AdminController extends Controller
 
     public function update(Request $request, $id)
     {
-
         $user = User::findOrFail($id);
 
         $data = $request->validate([
@@ -85,13 +82,6 @@ class AdminController extends Controller
 
     public function createAdmin(Request $request)
     {
-        // $request->validate([
-        //     'name' => 'required|string|max:255',
-        //     'email' => 'required|string|email|max:255|unique:users',
-        //     'contact_number' => 'required|min:10|max:15|numeric',
-        //     'password' => 'required|string|min:8|confirmed',
-        // ]);
-
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
@@ -108,6 +98,5 @@ class AdminController extends Controller
         $user->save();
 
         return redirect()->route('login')->with('success', 'Registration successful! Please login.');
-
     }
 }
