@@ -50,10 +50,10 @@ Route::post('/contact/submit', [ContactUsController::class, 'store'])->name('con
 Route::middleware(['auth'])->group(function () {
     Route::get('/profile', [UserController::class, 'profile'])
         ->name('profile');
+    Route::get('account/profile/update/{id}', [UserController::class, 'showUpdateForm'])->name('account.profile.updateForm');
+    Route::put('account/profile/update/{id}', [UserController::class, 'update'])->name('account.profile.update');
 });
-Route::get('account/profile/update/{id}', [UserController::class, 'showUpdateForm'])->name('account.profile.updateForm');
-Route::put('account/profile/update/{id}', [UserController::class, 'update'])->name('account.profile.update');
-Route::get('account/profile/upcoming', [BookingController::class, 'showUpcomingBookings'])->name('account.profile.upcoming');
+
 
 
 //hito

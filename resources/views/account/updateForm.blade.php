@@ -8,44 +8,45 @@
             @csrf
             @method('PUT')
 
-        <div class="form-grid">
-            <div class="form-group">
-                <label for="name">Full Name</label>
-                <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}"
-                    class="@error('name') is-invalid @enderror" required>
-                @error('name')
-                    <div class="error-message">{{ $message }}</div>
-                @enderror
-            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}"
+                        class="@error('name') is-invalid @enderror" required>
+                    @error('name')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
+                </div>
 
-            <div class="form-group">
-                <label for="contact_number">Contact Number</label>
-                <input type="tel" id="contact_number" name="contact_number" pattern="\d{10,15}"
-                    value="{{ old('contact_number', $user->contact_number) }}"
-                    class="@error('contact_number') is-invalid @enderror">
-                <span class="hint-text">Must be 10-15 digits</span>
-                @error('contact_number')
-                    <div class="error-message">{{ $message }}</div>
-                @enderror
-            </div>
+                <div class="form-group">
+                    <label for="contact_number">Contact Number</label>
+                    <input type="tel" id="contact_number" name="contact_number" pattern="\d{10,15}"
+                        value="{{ old('contact_number', $user->contact_number) }}"
+                        class="@error('contact_number') is-invalid @enderror">
+                    <span class="hint-text">Must be 10-15 digits</span>
+                    @error('contact_number')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
+                </div>
 
-            <div class="form-group">
-                <label for="password">Password (min 8 characters)</label>
-                <input type="password" id="password" name="password" class="@error('password') is-invalid @enderror"
-                    placeholder="Enter new password">
-                <span class="hint-text">Minimum 8 characters</span>
-                @error('password')
-                    <div class="error-message">{{ $message }}</div>
-                @enderror
-            </div>
+                <div class="form-group">
+                    <label for="password">Password (min 8 characters)</label>
+                    <input type="password" id="password" name="password" class="@error('password') is-invalid @enderror"
+                        placeholder="Enter new password">
+                    <span class="hint-text">Minimum 8 characters</span>
+                    @error('password')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
+                </div>
 
-            <div class="form-actions">
-                <button type="submit" class="btn-submit">
-                    <i class="fas fa-save"></i> Update Profile
-                </button>
-                <a href="{{ route('profile') }}" class="btn-cancel">
-                    <i class="fas fa-times"></i> Cancel
-                </a>
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-save"></i> Update Profile
+                    </button>
+                    <a href="{{ route('profile') }}" class="btn-cancel">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
             </div>
         </form>
     </div>
