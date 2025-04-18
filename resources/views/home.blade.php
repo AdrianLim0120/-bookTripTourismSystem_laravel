@@ -153,13 +153,12 @@
             style="padding: 10px; width: 300px; border-radius: 5px; border: 1px solid #ccc;">
     </div>
 
-    <section id="packageGrid" class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+    <section id="packageGrid" class="grid"
         style="margin:20px; padding:20px;">
         @forelse ($packages as $package)
             <a href="{{ route('packages.show', $package->package_id) }}"
-                class="rounded-2xl shadow-lg bg-white hover:shadow-xl transition p-4 flex flex-col"
                 data-package-id="{{ $package->package_id }}">
-                <img src="{{ asset($package->photo_path) }}" class="w-full h-56 object-cover rounded-xl mb-4">
+                <img src="{{ asset($package->photo_path) }}">
                 <h1 class="text-lg font-semibold mb-2">{{ $package->package_name }}</h1>
 
                 <div class="mt-auto pt-4 flex items-center justify-between">
