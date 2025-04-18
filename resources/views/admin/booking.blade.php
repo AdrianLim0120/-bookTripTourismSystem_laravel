@@ -2,43 +2,36 @@
 
 <h1 style="text-align: center; margin: 20px 0;">Bookings for {{ $user->name }}</h1>
 
-@php
-    $packageMap = $packages->keyBy('package_id');
-@endphp
-
 <div style="overflow-x: auto; padding: 0 20px;">
-    <table class="booking-table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Quantity</th>
-                <th>Total Amount</th>
-                <th>Time Created</th>
-                <th>Package Name</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($bookings as $booking)
+    @if($bookings->isEmpty())
+        <div style="text-align: center; padding: 40px; font-size: 18px; color: #888;">
+            This user does not have any bookings.
+        </div>
+    @else
+        <table class="booking-table">
+            <thead>
                 <tr>
-                    <td>{{ $booking->package_id }}</td>
-                    <td>{{ $booking->quantity }}</td>
-                    <td>${{ number_format($booking->total_amount, 2) }}</td>
-                    <td>{{ $booking->created_date }}</td>
-                    <td>{{ $packageMap[$booking->package_id]->package_name ?? 'N/A' }}</td>
+                    <th>ID</th>
+                    <th>Quantity</th>
+                    <th>Total Amount</th>
+                    <th>Time Created</th>
+                    <th>Package Name</th>
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach($bookings as $booking)
+                    <tr>
+                        <td>{{ $booking->package_id }}</td>
+                        <td>{{ $booking->quantity }}</td>
+                        <td>${{ number_format($booking->total_amount, 2) }}</td>
+                        <td>{{ $booking->created_date }}</td>
+                        <td>{{ $booking->package->package_name ?? 'N/A' }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
 </div>
-
-@if (isset($noBookings) && $noBookings)
-    <script>
-        window.onload = function () {
-            alert("This user does not have any bookings.");
-        }
-    </script>
-@endif
-
 
 <style>
     .booking-table {

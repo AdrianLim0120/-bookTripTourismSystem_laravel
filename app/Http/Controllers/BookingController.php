@@ -32,41 +32,40 @@ class BookingController extends Controller
         ]);
     }
 
+
     function showBooking($userId)
     {
-
         if (Gate::denies('access-admin')) {
             abort(403, 'Only admins can access this page.');
         }
 
-        $bookings = DB::table('bookings')->where('user_id', $userId)->get();
-        // $packageId = $bookings->get('package_id');
-        // $packages = Packages::where('package_id', $packageId)->get();
-        $packageIds = $bookings->pluck('package_id');
-        $packages = DB::table('packages')->whereIn('package_id', $packageIds)->get()->keyBy('package_id');
+        $bookings = Booking::with('package') // eager load the related package
+            ->where('user_id', $userId)
+            ->get();
+
         $user = User::find($userId);
 
-        // if ($bookings->isEmpty()) {
-        //     return redirect()->route('home')->with('error', 'No bookings found for this user.');
-        // }
         if ($bookings->isEmpty()) {
             return view('admin.booking', [
                 'user' => $user,
                 'bookings' => $bookings,
-                'packages' => $packages,
                 'noBookings' => true
             ]);
         }
 
-        return view('admin.booking', ['user' => $user, 'bookings' => $bookings, 'packages' => $packages]);
+        return view('admin.booking', [
+            'user' => $user,
+            'bookings' => $bookings
+        ]);
     }
+
 
     public function store(Request $request)
     {
 
         if (!Auth::check()) {
             return redirect()->route('login')->with('noLogin', [
-                'type'    => 'error',
+                'type' => 'error',
                 'message' => 'Please login to book a package.'
             ]);
         }
@@ -95,7 +94,7 @@ class BookingController extends Controller
 
             return redirect()->route('packages.show', ['id' => $package->package_id])
                 ->with('successUpdate', [
-                    'type'    => 'success',
+                    'type' => 'success',
                     'message' => 'Update successful!'
                 ]);
         } else {
@@ -109,7 +108,7 @@ class BookingController extends Controller
 
             return redirect()->route('packages.show', ['id' => $package->package_id])
                 ->with('successBooking', [
-                    'type'    => 'success',
+                    'type' => 'success',
                     'message' => 'Booking successful!'
                 ]);
         }
@@ -118,17 +117,17 @@ class BookingController extends Controller
     function showUpcomingBookings()
     {
         $bookings = Booking::leftJoin('packages', 'packages.package_id', '=', 'bookings.package_id')
-                ->where('bookings.user_id', Auth::id())
-                ->where('packages.date', '>', now())
-                ->orderBy('packages.date', 'asc')
-                ->select(
-                    'bookings.*',
-                    'packages.date as package_date',
-                    'packages.name as package_name' 
-                )
-                ->paginate(5);
+            ->where('bookings.user_id', Auth::id())
+            ->where('packages.date', '>', now())
+            ->orderBy('packages.date', 'asc')
+            ->select(
+                'bookings.*',
+                'packages.date as package_date',
+                'packages.name as package_name'
+            )
+            ->paginate(5);
 
-            return view('account.upcoming', compact('bookings'));
+        return view('account.upcoming', compact('bookings'));
     }
 
 
