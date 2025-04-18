@@ -18,4 +18,9 @@ class AdminController extends Controller
 
         return view('admin/home', ['packages' => $packages]);
     }
+
+    public function createAdmin()
+    {
+        return view('admin.createAdminForm');
+    }
 }

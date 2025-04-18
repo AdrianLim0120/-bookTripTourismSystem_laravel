@@ -34,8 +34,8 @@
                     </a>
                 </li>
                 <li style="margin-right: 30px;">
-                    <a href="{{ url('admin/addAdmin') }}"
-                        class="nav-link {{ Request::is('admin/addAdmin') ? 'active' : '' }}">
+                    <a href="{{ url('admin/createAdmin') }}"
+                        class="nav-link {{ Request::is('admin/createAdmin') ? 'active' : '' }}">
                         Add Admin
                     </a>
                 </li>
