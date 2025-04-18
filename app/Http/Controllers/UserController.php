@@ -24,6 +24,10 @@ class UserController extends Controller
 
     public function profile()
     {
+        if (Gate::denies('access-user')) {
+            abort(403, 'Only users can access this page.');
+        }
+
         // get the logged-in user
         $user = Auth::user();
 
@@ -57,6 +61,9 @@ class UserController extends Controller
 
     public function showUpdateForm($id)
     {
+        if (Gate::denies('access-user')) {
+            abort(403, 'Only users can access this page.');
+        }
         $user = User::findOrFail($id);
         return view('account.updateForm', compact('user'));
     }
