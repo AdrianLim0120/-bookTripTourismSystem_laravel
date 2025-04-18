@@ -125,7 +125,7 @@ class BookingController extends Controller
                 'packages.date as package_date',
                 'packages.name as package_name'
             )
-            ->paginate(5);
+            ->paginate(25);
 
         return view('account.upcoming', compact('bookings'));
     }
