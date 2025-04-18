@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Package;  
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class HomeController extends Controller
 {
@@ -25,12 +26,19 @@ class HomeController extends Controller
     
     function index()
     {
+        if (Gate::denies('access-user')) {
+            abort(403, 'Only users can access this page.');
+        }
+
         $packages = Package::active()->get();
         return view('home', compact('packages'));
     }
     
     public function search(Request $request)
     {
+        if (Gate::denies('access-user')) {
+            abort(403, 'Only users can access this page.');
+        } 
         $term = $request->input('query', '');
     
         $packages = Package::active()
