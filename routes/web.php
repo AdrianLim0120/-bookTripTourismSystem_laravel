@@ -39,11 +39,13 @@ Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.st
 
 //siao siao
 Route::get('/about', function () {
+    if (Gate::denies('access-user')) {
+        abort(403, 'Only users can access this page.');
+    }
+
     return view('aboutUs');
 })->name('about');
-Route::get('/contact', function () {
-    return view('contactUs');
-})->name('contact');
+Route::get('/contact', [ContactUsController::class, 'index'])->name('contact.index');
 Route::post('/contact/submit', [ContactUsController::class, 'store'])->name('contact.submit');
 
 //profile route
