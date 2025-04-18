@@ -5,15 +5,17 @@ namespace App\Http\Controllers;
 use App\Models\Package;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Auth;
 
 class PackageController extends Controller
 {
 
     public function show($id)
     {
-        if (Gate::denies('access-user')) {
-            abort(403, 'Only users can access this page.');
+        if (Auth::check() && Auth::user()->is_admin) {
+            abort(403, 'Admins are not allowed to access this page.');
         }
+
         $package = Package::findById($id); 
 
         if (!$package) {
