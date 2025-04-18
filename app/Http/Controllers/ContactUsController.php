@@ -14,7 +14,6 @@ class ContactUsController extends Controller
     }
     public function store(Request $request){
 
-
         $validate=$request->validate([
             'testimonial' => 'required',
             'problem'=>'required',

@@ -9,8 +9,6 @@ use Illuminate\Support\Facades\Hash;
 
 class AdminController extends Controller
 {
-    //
-
     public function index()
     {
         if (Gate::denies('access-admin')) {
@@ -39,7 +37,6 @@ class AdminController extends Controller
 
     public function update(Request $request, $id)
     {
-
         $user = User::findOrFail($id);
 
         $data = $request->validate([

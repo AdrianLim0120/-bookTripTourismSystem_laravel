@@ -14,7 +14,7 @@ class PackageController extends Controller
         if (Gate::denies('access-user')) {
             abort(403, 'Only users can access this page.');
         }
-        $package = Package::findById($id); // Use the scope to find the package by ID
+        $package = Package::findById($id); 
 
         if (!$package) {
             return redirect()->route('home')->with('error', 'Package not found.');
@@ -50,7 +50,6 @@ class PackageController extends Controller
         return redirect()->route('admin')
             ->with('success', 'Package created successfully!');
     }
-
 
     public function showUpdateForm($id)
     {
@@ -93,15 +92,11 @@ class PackageController extends Controller
 
     function destroy($id)
     {
-        // Package::find($id)->delete();
-        // return redirect()->route('admin');
-
         if (Gate::denies('access-admin')) {
             abort(403, 'Only admins can access this page.');
         }
 
         $package = Package::findOrFail($id);
-
         $bookingCount = $package->bookings()->count();
 
         if ($bookingCount > 0) {
