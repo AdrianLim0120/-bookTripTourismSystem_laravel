@@ -76,6 +76,10 @@ class AdminController extends Controller
 
     public function showAdminForm()
     {
+        if (Gate::denies('access-admin')) {
+            abort(403, 'Only admins can access this page.');
+        }
+
         return view('admin.createAdminForm');
     }
 
