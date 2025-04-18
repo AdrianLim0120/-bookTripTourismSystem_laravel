@@ -34,26 +34,29 @@ class AdminController extends Controller
         //     abort(403, 'Only admins can access this page.');
         // }
         $user = User::findOrFail($id);
-        return view('admin.profile.updateInfoForm', compact('user'));
+        return view('admin.profile.updateForm', compact('user'));
     }
 
-    public function updateInfo(Request $request, $id)
+    public function update(Request $request, $id)
     {
-        \Log::debug('Request data:', $request->all());
+
         $user = User::findOrFail($id);
 
-        $validated = $request->validate([
+        $data = $request->validate([
             'name' => 'required|string|max:255',
-            'contact_number' => 'required|min:10|max:15|numeric',
-
+            'contact_number' => 'required|string|max:20',
+            'password' => 'nullable|string|min:8'
         ]);
-        $validated['email'] = $user->email;
-        $validated['is_admin'] = $user->is_admin;
-        $validated['password'] = $user->password;
 
-        $user->update($validated);
+        if (!empty($data['password'])) {
+            $data['password'] = Hash::make($data['password']);
+        } else {
+            unset($data['password']);
+        }
 
-        return redirect()->route('admin')->with('success', 'Info updated successfully!');
+        $user->update($data);
+
+        return redirect()->route('admin')->with('success', 'Profile updated successfully');
     }
 
     public function updatePassword(Request $request, $id)

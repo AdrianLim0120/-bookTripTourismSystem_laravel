@@ -70,13 +70,9 @@ Route::get('admin/packages/update/{id}', [PackageController::class, 'showUpdateF
 Route::post('admin/packages/update/{id}', [PackageController::class, 'update'])->name('packages.update');
 Route::get('admin/packages/inactive/{id}', [PackageController::class, 'inactive'])->name('packages.inactive');
 Route::get('admin/packages/delete/{id}', [PackageController::class, 'destroy'])->name('packages.delete');
-// Route::get('admin/profile', function () {
-//     return view('profile');
-// })->name('adminProfile');
-Route::get('/admin/profile/{id}', [AdminController::class, 'show'])->name('admin.profile.profile');
-Route::get('/admin/profile/updateInfo/{id}', [AdminController::class, 'showUpdateForm'])->name('admin.profile.updateInfoForm');
-Route::post('/admin/profile/updateInfo/{id}', [AdminController::class, 'updateInfo'])->name('admin.profile.updateInfo');
-// Route::post('/admin/profile/updatePassword/{id}', [AdminController::class, 'updatePassword'])->name('admin.profile.updatePassword');
+
+Route::get('admin/profile/update/{id}', [AdminController::class, 'showUpdateForm'])->name('admin.profile.updateForm');
+Route::put('admin/profile/update/{id}', [AdminController::class, 'update'])->name('admin.profile.update');
 
 
 //Login and Register routes
