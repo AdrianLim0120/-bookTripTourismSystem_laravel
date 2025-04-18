@@ -52,28 +52,53 @@ class BookingController extends Controller
         return view('admin.booking', ['user' => $user, 'bookings' => $bookings, 'packages' => $packages]);
     }
 
-    public function store (Request $request)
+    public function store(Request $request)
     {
+
         // 1. validate incoming data
         $data = $request->validate([
-            'package_id' => 'required|exists:packages,id',
-            'quantity'   => 'required|integer|min:1|max:99',
+            'package_id' => 'required|exists:packages,package_id',
+            'quantity' => 'required|integer|min:1|max:99',
         ]);
 
         // 2. look up price
         $package = Package::findOrFail($data['package_id']);
 
-        // 3. create booking
-        Booking::create([
-            'user_id'      => Auth::user()->user_id,
-            'package_id'   => $package->id,
-            'quantity'     => $data['quantity'],
-            'total_amount' => $package->price * $data['quantity'],
-            'created_date' => now(),
-        ]);
+        $existingBooking = Booking::where('user_id', Auth::user()->user_id)
+            ->where('package_id', $package->package_id)
+            ->first();
 
-        // 4. success → go home with flash message
-        return redirect()->route('home')
-                         ->with('success', 'Booking successful!');
+        if ($existingBooking) {
+
+            $newQuantity = $existingBooking->quantity + $data['quantity'];
+
+            // Calculate additional cost for the new items
+            $additionalCost = $package->price * $data['quantity'];
+
+            // Update existing booking with accumulated values
+            $existingBooking->quantity = $newQuantity;
+            $existingBooking->total_amount = $existingBooking->total_amount + $additionalCost;
+            $existingBooking->updated_date = now();
+            $existingBooking->save();
+
+            return redirect()->route('home')
+                ->with('success', 'Booking updated successfully! Added ' . $data['quantity'] . ' more.');
+
+        } else {
+            // 3. create booking
+            Booking::create([
+                'user_id' => Auth::user()->user_id,
+                'package_id' => $package->package_id,
+                'quantity' => $data['quantity'],
+                'total_amount' => $package->price * $data['quantity'],
+                'created_date' => now(),
+            ]);
+
+            // 4. success → go home with flash message
+            return redirect()->route('home')
+                ->with('success', 'Booking successful!');
+        }
     }
+
+
 }
