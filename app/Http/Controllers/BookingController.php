@@ -64,13 +64,11 @@ class BookingController extends Controller
     public function store(Request $request)
     {
 
-        // 1. validate incoming data
         $data = $request->validate([
             'package_id' => 'required|exists:packages,package_id',
             'quantity' => 'required|integer|min:1|max:99',
         ]);
 
-        // 2. look up price
         $package = Package::findOrFail($data['package_id']);
 
         $existingBooking = Booking::where('user_id', Auth::user()->user_id)
@@ -81,10 +79,8 @@ class BookingController extends Controller
 
             $newQuantity = $existingBooking->quantity + $data['quantity'];
 
-            // Calculate additional cost for the new items
             $additionalCost = $package->price * $data['quantity'];
 
-            // Update existing booking with accumulated values
             $existingBooking->quantity = $newQuantity;
             $existingBooking->total_amount = $existingBooking->total_amount + $additionalCost;
             $existingBooking->updated_date = now();
@@ -96,7 +92,6 @@ class BookingController extends Controller
                     'message' => 'Update successful!'
                 ]);
         } else {
-            // 3. create booking
             Booking::create([
                 'user_id' => Auth::user()->user_id,
                 'package_id' => $package->package_id,
@@ -105,7 +100,6 @@ class BookingController extends Controller
                 'created_date' => now(),
             ]);
 
-            // 4. success → go home with flash message
             return redirect()->route('packages.show', ['id' => $package->package_id])
                 ->with('successBooking', [
                     'type'    => 'success',
