@@ -118,3 +118,34 @@
         </form>
     </div>
 </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@php
+    $successBooking = session('successBooking');
+@endphp
+
+@isset($successBooking)
+    <script>
+        Swal.fire({
+            icon:  @json($successBooking['type']),   // success / error
+            title: @json($successBooking['message']),
+            confirmButtonColor: '#3085d6'
+        });
+    </script>
+@endisset
+
+@php
+    $successUpdate = session('successUpdate');
+@endphp
+
+@isset($successUpdate)
+    <script>
+        Swal.fire({
+            icon:  @json($successUpdate['type']),   // success / error
+            title: @json($successUpdate['message']),
+            confirmButtonColor: '#3085d6'
+        });
+    </script>
+@endisset

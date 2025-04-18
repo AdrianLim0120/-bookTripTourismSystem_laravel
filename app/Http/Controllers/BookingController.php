@@ -90,9 +90,11 @@ class BookingController extends Controller
             $existingBooking->updated_date = now();
             $existingBooking->save();
 
-            return redirect()->route('home')
-                ->with('success', 'Booking updated successfully! Added ' . $data['quantity'] . ' more.');
-
+            return redirect()->route('packages.show', ['id' => $package->package_id])
+                ->with('successUpdate', [
+                    'type'    => 'success',
+                    'message' => 'Update successful!'
+                ]);
         } else {
             // 3. create booking
             Booking::create([
@@ -104,8 +106,11 @@ class BookingController extends Controller
             ]);
 
             // 4. success → go home with flash message
-            return redirect()->route('home')
-                ->with('success', 'Booking successful!');
+            return redirect()->route('packages.show', ['id' => $package->package_id])
+                ->with('successBooking', [
+                    'type'    => 'success',
+                    'message' => 'Booking successful!'
+                ]);
         }
     }
 
