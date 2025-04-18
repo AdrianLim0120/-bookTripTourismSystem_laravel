@@ -53,6 +53,9 @@ Route::get('/profile', function () {
 //hito
 Route::get('/admin/userInfo', [UserController::class, 'showAllUsers']);
 Route::get('/admin/booking/{userId}', [BookingController::class, 'showBooking']);
+Route::get('/admin/createAdmin', [AdminController::class, 'showAdminForm'])->name('admin.createAdminForm');
+Route::post('/admin/createAdmin', [AdminController::class, 'createAdmin'])->name('admin.createAdmin');
+
 
 // kh (for admin need to auth)
 Route::get('/admin/home', [AdminController::class, 'index'])
@@ -74,7 +77,6 @@ Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/register', [RegisterController::class, 'showRegister'])->name('register');
 Route::post('/register', [RegisterController::class, 'register']);
 
-Route::get('/admin/createAdmin', [AdminController::class, 'createAdmin'])->name('admin.createAdminForm');
 //admin homepage route
 // Route::get('/admin/home', function () {
 //     return view('admin/home');
