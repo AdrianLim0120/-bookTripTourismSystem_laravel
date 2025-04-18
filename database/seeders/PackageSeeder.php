@@ -21,7 +21,7 @@ class PackageSeeder extends Seeder
             'price' => 150.00,
             'date' => '2025-05-01',
             'is_active' => true,
-            'photo_path' => 'images/kl_pic.jpg',
+            'photo_path' => 'https://www.pelago.com/img/products/MY-Malaysia/kuala-lumpur-city-tour-with-saloma-bridge/7ce6ebed-1efc-4808-93a5-bf860a476f5f_kuala-lumpur-city-tour-with-saloma-bridge-xlarge.jpg',
         ]);
 
         Package::create([
@@ -30,7 +30,7 @@ class PackageSeeder extends Seeder
             'price' => 200.00,
             'date' => '2025-06-15',
             'is_active' => true,
-            'photo_path' => 'images/johor_pic.jpg',
+            'photo_path' => 'https://st3.depositphotos.com/1252160/15076/i/450/depositphotos_150767534-stock-photo-legoland-malaysia-resort.jpg',
         ]);
 
         Package::create([
@@ -39,7 +39,7 @@ class PackageSeeder extends Seeder
             'price' => 350.00,
             'date' => '2025-07-10',
             'is_active' => true,
-            'photo_path' => 'images/sabah_pic.webp',
+            'photo_path' => 'https://www.borneoecotours.com/images/cache/tours/gallery/kinabalu-park-landscape/mt-kinabalu-summit-6-2-600x400.webp',
         ]);
 
         Package::create([
@@ -48,7 +48,7 @@ class PackageSeeder extends Seeder
             'price' => 250.00,
             'date' => '2025-08-20',
             'is_active' => true,
-            'photo_path' => 'images/sarawak_pic.webp',
+            'photo_path' => 'https://ik.imagekit.io/tvlk/xpe-asset/AyJ40ZAo1DOyPyKLZ9c3RGQHTP2oT4ZXW+QmPVVkFQiXFSv42UaHGzSmaSzQ8DO5QIbWPZuF+VkYVRk6gh-Vg4ECbfuQRQ4pHjWJ5Rmbtkk=/4153057642776/Sarawak-Cultural-Village-Half-Day-Tour-from-Kuching-84c43e6f-3910-4f71-965f-74f9f6ae8ee4.jpeg?_src=imagekit&tr=c-at_max,h-250,q-100,w-412',
         ]);
 
         Package::create([
@@ -57,7 +57,7 @@ class PackageSeeder extends Seeder
             'price' => 180.00,
             'date' => '2025-09-05',
             'is_active' => true,
-            'photo_path' => 'images/penang_pic.jpg',
+            'photo_path' => 'https://media.tacdn.com/media/attractions-splice-spp-674x446/06/d7/cb/5b.jpg',
         ]);
     }
 }
