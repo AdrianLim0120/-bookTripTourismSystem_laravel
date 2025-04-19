@@ -71,7 +71,7 @@ class UserController extends Controller
 
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'contact_number' => 'required|string|max:20',
+            'contact_number' => 'required|digits_between:10,15',
             'password' => 'nullable|string|min:8'
         ]);
 

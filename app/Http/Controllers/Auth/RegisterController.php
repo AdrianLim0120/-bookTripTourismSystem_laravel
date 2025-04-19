@@ -29,7 +29,6 @@ class RegisterController extends Controller
             'contact_number' => 'required|digits_between:10,15',
             'password' => 'required|string|min:8|confirmed',
         ]);
-
         $user = new User();
         $user->name = $request->name;
         $user->email = $request->email;
@@ -37,8 +36,6 @@ class RegisterController extends Controller
         $user->password = Hash::make($request->password);
         $user->is_admin = 0;
         $user->save();
-
         return redirect()->route('login')->with('success', 'Registration successful! Please login.');
     }
-
 }
