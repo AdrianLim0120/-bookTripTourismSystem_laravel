@@ -39,6 +39,9 @@ Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.st
 
 //siao siao
 Route::get('/about', function () {
+    if (Auth::check() && Auth::user()->is_admin) {
+        abort(403, 'Admins are not allowed to access this page.');
+    }
     return view('aboutUs');
 })->name('about');
 Route::get('/contact', [ContactUsController::class, 'index'])->name('contact.index');
