@@ -83,7 +83,6 @@ class PackageController extends Controller
             abort(403, 'Only admins can access this page.');
         }
 
-        // Update only the is_active column to 0
         Package::findOrFail($id)->update(['is_active' => 0]);
 
         return redirect()->route('admin')->with('inactiveAlert', [

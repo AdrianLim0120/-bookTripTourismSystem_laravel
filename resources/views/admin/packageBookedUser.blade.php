@@ -59,7 +59,6 @@
 </div>
 
 <style>
-    /* Base styles */
     body {
         font-family: 'Arial', sans-serif;
         background-color: #f7f7f7;
@@ -99,7 +98,6 @@
         background-color: #5a6268;
     }
 
-    /* Package info card */
     .package-info-card {
         background-color: white;
         border-radius: 8px;
@@ -122,7 +120,6 @@
         color: #28a745;
     }
 
-    /* Booking table */
     .booking-subheader {
         color: #2b2b2b;
         margin: 30px 0 15px 0;
@@ -167,7 +164,6 @@
         font-size: 0.85rem;
     }
 
-    /* Responsive adjustments */
     @media (max-width: 768px) {
         .booking-header {
             flex-direction: column;

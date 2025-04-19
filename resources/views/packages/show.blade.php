@@ -51,21 +51,17 @@
 </style>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        // 1. raw numeric value (no formatting, so JS can multiply)
         const price = parseFloat(@json($package->price));
 
-        // 2. grab the elements (they exist now)
         const qtyInput = document.getElementById('qtyInput');
         const totalText = document.getElementById('totalAmount');
 
-        // 3. helper to refresh the total
         function updateTotal() {
             const qty = parseInt(qtyInput.value, 10) || 0;
             const total = (price * qty).toFixed(2);
             totalText.innerHTML = `Total&nbsp;Amount&nbsp;:&nbsp;RM&nbsp;${total}`;
         }
 
-        // 4. initialise + keep updating
         updateTotal();
         qtyInput.addEventListener('input', updateTotal);
     });
@@ -129,7 +125,7 @@
 @isset($successBooking)
     <script>
         Swal.fire({
-            icon:  @json($successBooking['type']),   // success / error
+            icon:  @json($successBooking['type']),  
             title: @json($successBooking['message']),
             confirmButtonColor: '#3085d6'
         });
@@ -143,7 +139,7 @@
 @isset($successUpdate)
     <script>
         Swal.fire({
-            icon:  @json($successUpdate['type']),   // success / error
+            icon:  @json($successUpdate['type']),  
             title: @json($successUpdate['message']),
             confirmButtonColor: '#3085d6'
         });

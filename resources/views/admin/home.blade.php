@@ -69,14 +69,12 @@
 </div>
 
 <style>
-    /* Base styles */
     body {
         font-family: 'Arial', sans-serif;
         background-color: #f7f7f7;
         padding: 20px;
     }
 
-    /* Header styles */
     .admin-header-container {
         margin-bottom: 2rem;
     }
@@ -135,7 +133,6 @@
         margin-top: 1.25rem;
     }
 
-    /* Package grid styles */
     #packageGrid {
         display: grid;
         gap: 20px;
@@ -144,7 +141,6 @@
         padding: 20px;
     }
 
-    /* Package card styling */
     .package-card {
         position: relative;
         background-color: white;
@@ -226,7 +222,6 @@
         color: #666;
     }
 
-    /* Action buttons */
     .package-actions {
         display: flex;
         flex-wrap: wrap;
@@ -272,7 +267,6 @@
         margin: 0;
     }
 
-    /* Responsive adjustments */
     @media (max-width: 1024px) {
         #packageGrid {
             grid-template-columns: repeat(2, 1fr);
@@ -351,7 +345,7 @@
 @isset($inactiveAlert)
     <script>
         Swal.fire({
-            icon: @json($inactiveAlert['type']),   // success / error
+            icon: @json($inactiveAlert['type']),   
             title: @json($inactiveAlert['message']),
             confirmButtonColor: '#3085d6'
         });

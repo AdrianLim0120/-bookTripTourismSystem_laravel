@@ -22,22 +22,14 @@ use App\Http\Controllers\ContactUsController;
 |
 */
 //Testing
-Route::get('/', function () {
-    return view('welcome');
-});
-
 Auth::routes();
 
-// Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-// Route::get('/home', [HomeController::class, 'index']);
-
-//cc
+Route::get('/', [HomeController::class, 'index'])->name('home'); // Show all packages
 Route::get('/home', [HomeController::class, 'index'])->name('home'); // Show all packages
 Route::get('/search', [HomeController::class, 'search'])->name('packages.search');
 Route::get('/packages/{id}', [PackageController::class, 'show'])->name('packages.show');
 Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
 
-//siao siao
 Route::get('/about', function () {
     if (Auth::check() && Auth::user()->is_admin) {
         abort(403, 'Admins are not allowed to access this page.');
@@ -55,16 +47,11 @@ Route::middleware(['auth'])->group(function () {
     Route::put('account/profile/update/{id}', [UserController::class, 'update'])->name('account.profile.update');
 });
 
-
-
-//hito
 Route::get('/admin/userInfo', [UserController::class, 'showAllUsers']);
 Route::get('/admin/booking/{userId}', [BookingController::class, 'showBooking']);
 Route::get('/admin/createAdmin', [AdminController::class, 'showAdminForm'])->name('admin.createAdminForm');
 Route::post('/admin/createAdmin', [AdminController::class, 'createAdmin'])->name('admin.createAdmin');
 
-
-// kh (for admin need to auth)
 Route::get('/admin/home', [AdminController::class, 'index'])
     ->middleware('auth')
     ->name('admin');
@@ -79,7 +66,6 @@ Route::get('admin/packages/delete/{id}', [PackageController::class, 'destroy'])-
 Route::get('admin/profile/update/{id}', [AdminController::class, 'showUpdateForm'])->name('admin.profile.updateForm');
 Route::put('admin/profile/update/{id}', [AdminController::class, 'update'])->name('admin.profile.update');
 
-
 //Login and Register routes
 Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
 Route::post('/login', [LoginController::class, 'login']);
@@ -88,9 +74,5 @@ Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/register', [RegisterController::class, 'showRegister'])->name('register');
 Route::post('/register', [RegisterController::class, 'register']);
 
-//admin homepage route
-// Route::get('/admin/home', function () {
-//     return view('admin/home');
-// })->middleware('auth');
 
 

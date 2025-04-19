@@ -10,7 +10,7 @@
             @csrf
 
             <div class="form-grid">
-                <!-- Left Column -->
+                <!-- Left -->
                 <div class="form-column">
                     <div class="form-group">
                         <label>Package Name</label>
@@ -25,7 +25,7 @@
                     </div>
                 </div>
 
-                <!-- Right Column -->
+                <!-- Right -->
                 <div class="form-column">
                     <div class="form-group">
                         <label>Price (RM)</label>
@@ -62,7 +62,6 @@
 </div>
 
 <style>
-    /* Base styles from your card design */
     body {
         font-family: 'Arial', sans-serif;
         background-color: #f7f7f7;
@@ -103,7 +102,6 @@
         background-color: #5a6268;
     }
 
-    /* Form card styling */
     .form-card {
         background-color: white;
         border-radius: 15px;
@@ -117,7 +115,6 @@
         box-shadow: 0 8px 10px rgba(0, 0, 0, 0.15);
     }
 
-    /* Form grid layout */
     .form-grid {
         display: grid;
         gap: 30px;
@@ -130,7 +127,6 @@
         }
     }
 
-    /* Form elements */
     .form-group {
         margin-bottom: 20px;
     }
@@ -174,7 +170,6 @@
         color: #666;
     }
 
-    /* Image preview */
     .preview-image {
         width: 100%;
         max-height: 200px;
@@ -184,7 +179,6 @@
         display: none;
     }
 
-    /* Form actions */
     .form-actions {
         display: flex;
         gap: 15px;
@@ -226,7 +220,6 @@
 </style>
 
 <script>
-    // Live image preview for URL changes
     document.querySelector('input[name="photo_path"]').addEventListener('input', function(e) {
         const previewContainer = document.querySelector('.image-preview-container');
         const previewImage = document.getElementById('imagePreview');

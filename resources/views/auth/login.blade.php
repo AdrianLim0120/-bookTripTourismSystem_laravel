@@ -128,7 +128,7 @@
 @isset($noLogin)
     <script>
         Swal.fire({
-            icon:  @json($noLogin['type']),   // success / error
+            icon:  @json($noLogin['type']),  
             title: @json($noLogin['message']),
             confirmButtonColor: '#3085d6'
         });
